@@ -1,0 +1,220 @@
+[
+  {
+    "pmid": "38409164",
+    "title": "Targeting HDAC6 to treat heart failure with preserved ejection fraction in mice.",
+    "authors": [
+      "Ranjbarvaziri S",
+      "Zeng A",
+      "Wu I",
+      "Greer-Short A",
+      "Farshidfar F",
+      "Budan A",
+      "Xu E",
+      "Shenwai R",
+      "Kozubov M",
+      "Li C",
+      "Van Pell M",
+      "Grafton F",
+      "MacKay CE",
+      "Song X",
+      "Priest JR",
+      "Argast G",
+      "Mandegar MA",
+      "Hoey T",
+      "Yang J"
+    ],
+    "journal": "Nature communications",
+    "pubdate": "2024 Feb 26",
+    "doi": "10.1038/s41467-024-45440-7",
+    "abstract": "Heart failure with preserved ejection fraction (HFpEF) poses therapeutic challenges due to the limited treatment options. Building upon our previous research that demonstrates the efficacy of histone deacetylase 6 (HDAC6) inhibition in a genetic cardiomyopathy model, we investigate HDAC6's role in HFpEF due to their shared mechanisms of inflammation and metabolism. Here, we show that inhibiting HDAC6 with TYA-018 effectively reverses established heart failure and its associated symptoms in male HFpEF mouse models. Additionally, in male mice lacking Hdac6 gene, HFpEF progression is delayed and they are resistant to TYA-018's effects. The efficacy of TYA-018 is comparable to a sodium-glucose cotransporter 2 (SGLT2) inhibitor, and the combination shows enhanced effects. Mechanistically, TYA-018 restores gene expression related to hypertrophy, fibrosis, and mitochondrial energy production in HFpEF heart tissues. Furthermore, TYA-018 also inhibits activation of human cardiac fibroblasts and enhances mitochondrial respiratory capacity in cardiomyocytes. In this work, our findings show that HDAC6 impacts on heart pathophysiology and is a promising target for HFpEF treatment."
+  },
+  {
+    "pmid": "36550158",
+    "title": "Actin-microtubule cytoskeletal interplay mediated by MRTF-A/SRF signaling promotes dilated cardiomyopathy caused by LMNA mutations.",
+    "authors": [
+      "Le Dour C",
+      "Chatzifrangkeskou M",
+      "Macquart C",
+      "Magiera MM",
+      "Peccate C",
+      "Jouve C",
+      "Virtanen L",
+      "Heli\u00f6 T",
+      "Aalto-Set\u00e4l\u00e4 K",
+      "Crasto S",
+      "Cadot B",
+      "Cardoso D",
+      "Mougenot N",
+      "Adesse D",
+      "Di Pasquale E",
+      "Hulot JS",
+      "Taimen P",
+      "Janke C",
+      "Muchir A"
+    ],
+    "journal": "Nature communications",
+    "pubdate": "2022 Dec 22",
+    "doi": "10.1038/s41467-022-35639-x",
+    "abstract": "Mutations in the lamin A/C gene (LMNA) cause dilated cardiomyopathy associated with increased activity of ERK1/2 in the heart. We recently showed that ERK1/2 phosphorylates cofilin-1 on threonine 25 (phospho(T25)-cofilin-1) that in turn disassembles the actin cytoskeleton. Here, we show that in muscle cells carrying a cardiomyopathy-causing LMNA mutation, phospho(T25)-cofilin-1 binds to myocardin-related transcription factor A (MRTF-A) in the cytoplasm, thus preventing the stimulation of serum response factor (SRF) in the nucleus. Inhibiting the MRTF-A/SRF axis leads to decreased \u03b1-tubulin acetylation by reducing the expression of ATAT1 gene encoding \u03b1-tubulin acetyltransferase 1. Hence, tubulin acetylation is decreased in cardiomyocytes derived from male patients with LMNA mutations and in heart and isolated cardiomyocytes from Lmnap.H222P/H222P male mice. In Atat1 knockout mice, deficient for acetylated \u03b1-tubulin, we observe left ventricular dilation and mislocalization of Connexin 43 (Cx43) in heart. Increasing \u03b1-tubulin acetylation levels in Lmnap.H222P/H222P mice with tubastatin A treatment restores the proper localization of Cx43 and improves cardiac function. In summary, we show for the first time an actin-microtubule cytoskeletal interplay mediated by cofilin-1 and MRTF-A/SRF, promoting the dilated cardiomyopathy caused by LMNA mutations. Our findings suggest that modulating \u03b1-tubulin acetylation levels is a feasible strategy for improving cardiac function."
+  },
+  {
+    "pmid": "39050221",
+    "title": "Effect of tubastatin A on NLRP3 inflammasome activation in macrophages under hypoxia/reoxygenation conditions.",
+    "authors": [
+      "Li H",
+      "Liu C",
+      "Cui Y",
+      "Chang P",
+      "Chong W"
+    ],
+    "journal": "World journal of emergency medicine",
+    "pubdate": "2024",
+    "doi": "10.5847/wjem.j.1920-8642.2024.059",
+    "abstract": "BACKGROUND: There are currently no effective drugs to mitigate the ischemia/reperfusion injury caused by fluid resuscitation after hemorrhagic shock (HS). The aim of this study was to explore the potential of the histone deacetylase 6 (HDAC6)-specific inhibitor tubastatin A (TubA) to suppress nucleotide-binding oligomerization domain-like receptor protein 3 (NLRP3) inflammasome activation in macrophages under hypoxia/reoxygenation (H/R) conditions.\nMETHODS: The viability of RAW264.7 cells subjected to H/R after treatment with different concentrations of TubA was assessed using a cell-counting kit-8 (CCK8) assay. Briefly, 2.5 \u03bcmol/L TubA was used with RAW264.7 cells under H/R condition. RAW264.7 cells were divided into three groups, namely the control, H/R, and TubA groups. The levels of reactive oxygen species (ROS) in the cells were detected using fluorescence microscopy. The protein expression of HDAC6, heat shock protein 90 (Hsp90), inducible nitric oxide synthase (iNOS), NLRP3, gasdermin-D (GSDMD), Caspase-1, GSDMD-N, and Caspase-1 p20 was detected by western blotting. The levels of interleukin-1\u03b2 (IL-1\u03b2) and IL-18 in the supernatants were detected using enzyme-linked immunosorbent assay (ELISA).\nRESULTS: HDAC6, Hsp90, and iNOS expression levels were significantly higher (P<0.01) in the H/R group than in the control group, but lower in the TubA group than in the H/R group (P<0.05). When comparing the H/R group to the control group, ROS levels were significantly higher (P<0.01), but significantly reduced in the TubA group (P<0.05). The H/R group had higher NLRP3, GSDMD, Caspase-1, GSDMD-N, and Caspase-1 p20 expression levels than the control group (P<0.05), however, the TubA group had significantly lower expression levels than the H/R group (P<0.05). IL-1\u03b2 and IL-18 levels in the supernatants were significantly higher in the H/R group compared to the control group (P<0.01), but significantly lower in the TubA group compared to the H/R group (P<0.01).\nCONCLUSION: TubA inhibited the expression of HDAC6, Hsp90, and iNOS in macrophages subjected to H/R. This inhibition led to a decrease in the content of ROS in cells, which subsequently inhibited the activation of the NLRP3 inflammasome and the secretion of IL-1\u03b2 and IL-18."
+  },
+  {
+    "pmid": "35614130",
+    "title": "Acetylation licenses Th1 cell polarization to constrain Listeria monocytogenes infection.",
+    "authors": [
+      "Zhang YS",
+      "Xin DE",
+      "Wang Z",
+      "Peng W",
+      "Zeng Y",
+      "Liang J",
+      "Xu M",
+      "Chen N",
+      "Zhang J",
+      "Yue J",
+      "Cao M",
+      "Zhang C",
+      "Wang Y",
+      "Chang Z",
+      "Lu XM",
+      "Chang L",
+      "Chinn YE"
+    ],
+    "journal": "Cell death and differentiation",
+    "pubdate": "2022 Nov",
+    "doi": "10.1038/s41418-022-01017-9",
+    "abstract": "T helper 1 (Th1) immunity is typically viewed as a critical adaptation by vertebrates against intracellular pathogens. Identifying novel targets to enhance Th1 cell differentiation and function is increasingly important for anti-infection immunity. Here, through small-molecule screening focusing on epigenetic modifiers during the in vitro Th1 cell differentiation process, we identified that the selective histone deacetylase 6 (HDAC6) inhibitors ricolinostat and nexturastat A (Nex A) promoted Th1 cell differentiation. HDAC6-depleted mice exhibit elevation of Th1 cell differentiation, and decreased severity of Listeria monocytogenes infection. Mechanistically, HDAC6 directly deacetylated CBP-catalyzed acetylation of signal transducer and activator of transcription 4 (STAT4)-lysine (K) 667 via its enzymatic activity. Acetylation of STAT4-K667 is required for JAK2-mediated phosphorylation and activation of STAT4. Stat4K667R mutant mice lost the ability to normally differentiate into Th1 cells and developed severe Listeria infection. Our study identifies acetylation of STAT4-K667 as an essential signaling event for Th1 cell differentiation and defense against intracellular pathogen infections, and highlights the therapeutic potential of HDAC6 inhibitors for controlling intracellular pathogen infections."
+  },
+  {
+    "pmid": "36578217",
+    "title": "HDAC6 regulates human erythroid differentiation through modulation of JAK2 signalling.",
+    "authors": [
+      "Vong P",
+      "Messaoudi K",
+      "Jankovsky N",
+      "Gomilla C",
+      "Demont Y",
+      "Caulier A",
+      "Jedraszak G",
+      "Demagny J",
+      "Djordjevic S",
+      "Boyer T",
+      "Marolleau JP",
+      "Rochette J",
+      "Ouled-Haddou H",
+      "Gar\u00e7on L"
+    ],
+    "journal": "Journal of cellular and molecular medicine",
+    "pubdate": "2023 Jan",
+    "doi": "10.1111/jcmm.17559",
+    "abstract": "Among histone deacetylases, HDAC6 is unusual in its cytoplasmic localization. Its inhibition leads to hyperacetylation of non-histone proteins, inhibiting cell cycle, proliferation and apoptosis. Ricolinostat (ACY-1215) is a selective inhibitor of the histone deacetylase HDAC6 with proven efficacy in the treatment of malignant diseases, but anaemia is one of the most frequent side effects. We investigated here the underlying mechanisms of this erythroid toxicity. We first confirmed that HDAC6 was strongly expressed at both RNA and protein levels in CD34+ -cells-derived erythroid progenitors. ACY-1215 exposure on CD34+ -cells driven in vitro towards the erythroid lineage led to a decreased cell count, an increased apoptotic rate and a delayed erythroid differentiation with accumulation of weakly hemoglobinized immature erythroblasts. This was accompanied by drastic changes in the transcriptomic profile of primary cells as shown by RNAseq. In erythroid cells, ACY-1215 and shRNA-mediated HDAC6 knockdown inhibited the EPO-dependent JAK2 phosphorylation. Using acetylome, we identified 14-3-3\u03b6, known to interact directly with the JAK2 negative regulator LNK, as a potential HDAC6 target in erythroid cells. We confirmed that 14-3-3\u03b6 was hyperacetylated after ACY-1215 exposure, which decreased the 14-3-3\u03b6/LNK interaction while increased LNK ability to interact with JAK2. Thus, in addition to its previously described role in the enucleation of mouse fetal liver erythroblasts, we identified here a new mechanism of HDAC6-dependent control of erythropoiesis through 14-3-3\u03b6 acetylation level, LNK availability and finally JAK2 activation in response to EPO, which is crucial downstream of EPO-R activation for human erythroid cell survival, proliferation and differentiation."
+  },
+  {
+    "pmid": "36402791",
+    "title": "Pharmacological inhibition of HDAC6 improves muscle phenotypes in dystrophin-deficient mice by downregulating TGF-\u03b2 via Smad3 acetylation.",
+    "authors": [
+      "Osseni A",
+      "Ravel-Chapuis A",
+      "Belotti E",
+      "Scionti I",
+      "Gangloff YG",
+      "Moncollin V",
+      "Mazelin L",
+      "Mounier R",
+      "Leblanc P",
+      "Jasmin BJ",
+      "Schaeffer L"
+    ],
+    "journal": "Nature communications",
+    "pubdate": "2022 Nov 19",
+    "doi": "10.1038/s41467-022-34831-3",
+    "abstract": "The absence of dystrophin in Duchenne muscular dystrophy disrupts the dystrophin-associated glycoprotein complex resulting in skeletal muscle fiber fragility and atrophy, associated with fibrosis as well as microtubule and neuromuscular junction disorganization. The specific, non-conventional cytoplasmic histone deacetylase 6 (HDAC6) was recently shown to regulate acetylcholine receptor distribution and muscle atrophy. Here, we report that administration of the HDAC6 selective inhibitor tubastatin A to the Duchenne muscular dystrophy, mdx mouse model increases muscle strength, improves microtubule, neuromuscular junction, and dystrophin-associated glycoprotein complex organization, and reduces muscle atrophy and fibrosis. Interestingly, we found that the beneficial effects of HDAC6 inhibition involve the downregulation of transforming growth factor beta signaling. By increasing Smad3 acetylation in the cytoplasm, HDAC6 inhibition reduces Smad2/3 phosphorylation, nuclear translocation, and transcriptional activity. These findings provide in vivo evidence that Smad3 is a new target of HDAC6 and implicate HDAC6 as a potential therapeutic target in Duchenne muscular dystrophy."
+  },
+  {
+    "pmid": "35404520",
+    "title": "Synthesis and structure-activity relationship of thiol-based histone deacetylase 6 inhibitors.",
+    "authors": [
+      "Guo Z",
+      "Zhang Y",
+      "Bao Y",
+      "Huang Z",
+      "Gu X",
+      "Wang G",
+      "Li J"
+    ],
+    "journal": "Chemical biology & drug design",
+    "pubdate": "2022 Jul",
+    "doi": "10.1111/cbdd.14055",
+    "abstract": "Selective histone deacetylase 6 (HDAC6) inhibitors are safe and well-tolerated with less off-target effect. However, most available HDAC6 inhibitors contain hydroxamate as a zinc-binding group (ZBG), and their unfavorable pharmacokinetic properties along with potential genotoxicity limited wide application in diverse diseases. Therefore, we designed and synthesized a series of selective HDAC6 inhibitors utilizing thiol as the ZBG and discussed their structure-activity relationship based on molecular docking. In particular, compound 21, obtained by constantly step-by-step simplification and evolution based on Ricolinostat, a specific HDAC6 inhibitor in Phase II, unexpectedly showed high selectivity (29-fold) and moderate potency (73\u00a0nM). Utilizing pyrimidine as a linker in thiol-based HDAC6 inhibitors produces an utterly novel structure, which might display different pharmacokinetic properties and genotoxicity."
+  },
+  {
+    "pmid": "30134806",
+    "title": "Inhibition of HDAC6 activity in kidney diseases: a new perspective.",
+    "authors": [
+      "Ke B",
+      "Chen Y",
+      "Tu W",
+      "Ye T",
+      "Fang X",
+      "Yang L"
+    ],
+    "journal": "Molecular medicine (Cambridge, Mass.)",
+    "pubdate": "2018 Jun 26",
+    "doi": "10.1186/s10020-018-0027-4",
+    "abstract": "Histone deacetylase 6 (HDAC6), a cytoplasmic enzyme that plays important roles in many biological processes, is one isoform of a family of HDAC enzymes that catalyse the removal of functional acetyl groups from proteins. HDAC6 stands out from the other members of this family because it almost exclusively deacetylates cytoplasmic proteins and exerts deacetylation-independent effects, which has led to the successful development of relatively isoform-specific inhibitors of its enzymatic action. Numerous studies have recently demonstrated that HDAC6 expression and activity are increased in kidney disease, such as autosomal dominant polycystic kidney disease (ADPKD), renal fibrosis, and acute kidney injury (AKI), among others. Moreover, HDAC6 inhibitors have been investigated for use in treating these diseases. In fact, HDAC6 inhibitors effectively limit the progression of kidney diseases, suggesting that targeting HDAC6 may provide a novel treatment approach. However, the primary challenge in developing HDAC6-targeted therapies is understanding how the renoprotective effect of NDAC6 inhibitors can be selectively harnessed. Here, we discuss the unique function of HDAC6 and recapitulate the alluring potential of its inhibitors in kidney diseases."
+  },
+  {
+    "pmid": "37721967",
+    "title": "Endogenous expression of inactive lysine deacetylases reveals deacetylation-dependent cellular mechanisms.",
+    "authors": [
+      "Toro TB",
+      "Skripnikova EV",
+      "Bornes KE",
+      "Zhang K",
+      "Watt TJ"
+    ],
+    "journal": "PloS one",
+    "pubdate": "2023",
+    "doi": "10.1371/journal.pone.0291779",
+    "abstract": "Acetylation of lysine residues is an important and common post-translational regulatory mechanism occurring on thousands of non-histone proteins. Lysine deacetylases (KDACs or HDACs) are a family of enzymes responsible for removing acetylation. To identify the biological mechanisms regulated by individual KDACs, we created HT1080 cell lines containing chromosomal point mutations, which endogenously express either KDAC6 or KDAC8 having single inactivated catalytic domain. Engineered HT1080 cells expressing inactive KDA6 or KDAC8 domains remained viable and exhibited enhanced acetylation on known substrate proteins. RNA-seq analysis revealed that many changes in gene expression were observed when KDACs were inactivated, and that these gene sets differed significantly from knockdown and knockout cell lines. Using GO ontology, we identified several critical biological processes associated specifically with catalytic activity and others attributable to non-catalytic interactions. Treatment of wild-type cells with KDAC-specific inhibitors Tubastatin A and PCI-34051 resulted in gene expression changes distinct from those of the engineered cell lines, validating this approach as a tool for evaluating in-cell inhibitor specificity and identifying off-target effects of KDAC inhibitors. Probing the functions of specific KDAC domains using these cell lines is not equivalent to doing so using previously existing methods and provides novel insight into the catalytic functions of individual KDACs by investigating the molecular and cellular changes upon genetic inactivation."
+  },
+  {
+    "pmid": "38719209",
+    "title": "HDAC6 inhibitor promotes reactive oxygen species-meditated clearance of Staphylococcus aureus in macrophage.",
+    "authors": [
+      "Yimiti M",
+      "Fei X",
+      "Yang H",
+      "Yang X",
+      "Li S",
+      "Tuoheniyazi H",
+      "Liu D",
+      "Ma J",
+      "Xie J",
+      "Zheng J",
+      "Song Z",
+      "Li Q",
+      "Xu D",
+      "Zhao Y",
+      "Gu Z"
+    ],
+    "journal": "Clinical and experimental pharmacology & physiology",
+    "pubdate": "2024 Jun",
+    "doi": "10.1111/1440-1681.13866",
+    "abstract": "Staphylococcus aureus (S. aureus) pneumonia has become an increasingly important public health problem. Recent evidence suggests that epigenetic modifications are critical in the host immune defence against pathogen infection. In this study, we found that S. aureus infection induces the expression of histone deacetylase 6 (HDAC6) in a dose-dependent manner. Furthermore, by using a S. aureus pneumonia mouse model, we showed that the HDAC6 inhibitor, tubastatin A, demonstrates a protective effect in S. aureus pneumonia, decreasing the mortality and destruction of lung architecture, reducing the bacterial burden in the lungs and inhibiting inflammatory responses. Mechanistic studies in primary bone marrow-derived macrophages demonstrated that the HDAC6 inhibitors, tubastatin A and tubacin, reduced the intracellular bacterial load by promoting bacterial clearance rather than regulating phagocytosis. Finally, N-acetyl-L- cysteine, a widely used reactive oxygen species (ROS) scavenger, antagonized ROS production and significantly inhibited tubastatin A-induced S. aureus clearance. These findings demonstrate that HDAC6 inhibitors promote the bactericidal activity of macrophages by inducing ROS, an important host factor for S. aureus clearance and production. Our study identified HDAC6 as a suitable epigenetic modification target for preventing S. aureus infection, and tubastatin A as a useful compound in treating S. aureus pneumonia."
+  }
+]

@@ -1,0 +1,23 @@
+compound_name,selectivity_class,warhead,concentration_um,source_origin,canonical_smiles,sa_score,qed,structural_alerts,mw,clogp,tpsa,hbd,hba,rot_bonds,heavy_atoms
+Panobinostat,Pan-HDAC,Hydroxamate,0.5,CID:6918837,Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1,2.271,0.229,Aliphatic_long_chain; Michael_acceptor_1; Oxygen-nitrogen_single_bond; hydroxamic_acid; indol_3yl_alk(461),349.43,3.327,77.15,4,3,7,26
+Vorinostat,Pan-HDAC,Hydroxamate,1.0,CID:5311,O=C(CCCCCCC(=O)Nc1ccccc1)NO,1.695,0.383,Aliphatic_long_chain; Oxygen-nitrogen_single_bond; hydroxamic_acid,264.32,2.471,78.43,3,3,8,19
+Belinostat,Pan-HDAC,Hydroxamate,0.5,CID:6918638,O=C(/C=C/c1cccc(S(=O)(=O)Nc2ccccc2)c1)NO,1.995,0.446,Michael_acceptor_1; Oxygen-nitrogen_single_bond; hydroxamic_acid,318.35,2.006,95.5,3,4,5,22
+Givinostat,Pan-HDAC,Hydroxamate,0.5,CID:9804992,CCN(CC)Cc1ccc2cc(COC(=O)Nc3ccc(C(=O)NO)cc3)ccc2c1,2.206,0.367,Oxygen-nitrogen_single_bond; hydroxamic_acid,421.5,4.549,90.9,3,5,8,31
+Dacinostat,Pan-HDAC,Hydroxamate,0.5,CID:6445533,O=C(/C=C/c1ccc(CN(CCO)CCc2c[nH]c3ccccc23)cc1)NO,2.373,0.261,Michael_acceptor_1; Oxygen-nitrogen_single_bond; hydroxamic_acid,379.46,2.723,88.59,4,4,9,28
+Tubastatin A,HDAC6-Selective,Hydroxamate,1.0,CID:49850262,CN1CCc2c(c3ccccc3n2Cc2ccc(C(=O)NO)cc2)C1,2.227,0.572,Oxygen-nitrogen_single_bond; hydroxamic_acid; indol_3yl_alk(461),335.41,2.796,57.5,2,3,3,25
+Ricolinostat,HDAC6-Selective,Hydroxamate,1.0,CID:53340666,O=C(CCCCCCNC(=O)c1cnc(N(c2ccccc2)c2ccccc2)nc1)NO,2.378,0.238,Aliphatic_long_chain; Oxygen-nitrogen_single_bond; hydroxamic_acid,433.51,4.132,107.45,3,6,11,32
+Citarinostat,HDAC6-Selective,Hydroxamate,1.0,CID:53340426,O=C(CCCCCCNC(=O)c1cnc(N(c2ccccc2)c2ccccc2Cl)nc1)NO,2.507,0.213,Aliphatic_long_chain; Oxygen-nitrogen_single_bond; hydroxamic_acid,467.96,4.786,107.45,3,6,11,33
+Nexturastat A,HDAC6-Selective,Hydroxamate,1.0,CID:71462653,CCCCN(Cc1ccc(C(=O)NO)cc1)C(=O)Nc1ccccc1,1.902,0.531,Oxygen-nitrogen_single_bond; hydroxamic_acid,341.41,3.64,81.67,3,3,7,25
+Entinostat,ClassI-HDAC1/3,Benzamide,1.0,CID:4261,Nc1ccccc1NC(=O)c1ccc(CNC(=O)OCc2cccnc2)cc1,1.954,0.572,aniline,376.42,3.343,106.34,3,5,6,28
+Mocetinostat,ClassI-HDAC1/2/3,Benzamide,1.0,CID:9865515,Nc1ccccc1NC(=O)c1ccc(CNc2nccc(-c3cccnc3)n2)cc1,2.123,0.426,aniline,396.45,3.985,105.82,3,6,6,30
+Tucidinostat,ClassI-HDAC1/2/3/10,Benzamide,1.0,CID:12136798,Nc1cc(F)ccc1NC(=O)c1ccc(CNC(=O)/C=C/c2cccnc2)cc1,2.132,0.444,Michael_acceptor_1; aniline,390.42,3.385,97.11,3,4,6,29
+Romidepsin,ClassI-HDAC1/2,Cyclic_Depsipeptide,0.05,CID:5352062,C/C=C1\NC(=O)[C@H]2CSSCC/C=C/[C@H](CC(=O)N[C@H](C(C)C)C(=O)N2)OC(=O)[C@H](C(C)C)NC1=O,5.856,0.178,Michael_acceptor_1; disulphide; isolated_alkene,540.71,1.43,142.7,4,8,2,36
+RGFP966,HDAC3-Selective,Benzamide,1.0,CID:56650312,Nc1cc(F)ccc1NC(=O)/C=C/c1cnn(C/C=C/c2ccccc2)c1,2.476,0.515,Michael_acceptor_1; aniline,362.41,3.97,72.94,2,3,6,27
+PCI-34051,HDAC8-Selective,Hydroxamate,1.0,CID:24753719,COc1ccc(Cn2ccc3ccc(C(=O)NO)cc32)cc1,1.983,0.575,Oxygen-nitrogen_single_bond; hydroxamic_acid,296.33,2.817,63.49,2,3,4,22
+Pano_Meta_CHEMBL4117802,Study2_Lead_Meta,Hydroxamate,0.5,ChEMBL4117802,Cc1[nH]c2ccccc2c1CCNCc1cccc(/C=C/C(=O)NO)c1,2.33,0.229,Aliphatic_long_chain; Michael_acceptor_1; Oxygen-nitrogen_single_bond; hydroxamic_acid; indol_3yl_alk(461),349.43,3.327,77.15,4,3,7,26
+Pano_Acid_CHEMBL3527526,Study2_Lead_NonHydroxamate,Carboxylic_Acid,0.5,ChEMBL3527526,Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)O)cc1,2.146,0.453,Aliphatic_long_chain; Michael_acceptor_1; indol_3yl_alk(461),334.42,3.906,65.12,3,2,7,25
+Pano_5F_Indole_RDKit,Study2_Lead_Fluoro,Hydroxamate,0.5,RDKit_Design,Cc1[nH]c2ccc(F)cc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1,2.375,0.224,Aliphatic_long_chain; Michael_acceptor_1; Oxygen-nitrogen_single_bond; hydroxamic_acid; indol_3yl_alk(461),367.42,3.466,77.15,4,3,7,27
+Pano_DesMe_Indole_RDKit,Study2_NegControl,Hydroxamate,0.5,RDKit_Design,O=C(/C=C/c1ccc(CNCCc2c[nH]c3ccccc23)cc1)NO,2.162,0.232,Aliphatic_long_chain; Michael_acceptor_1; Oxygen-nitrogen_single_bond; hydroxamic_acid,335.41,3.019,77.15,4,3,7,25
+CBZ_Hydroxamate_RDKit,Study2_Chimera_Lead,Hydroxamate,25.0,RDKit_Design,O=C(NO)N1c2ccccc2C=Cc2ccccc21,2.464,0.557,Oxygen-nitrogen_single_bond; hydroxamic_acid; stilbene,252.27,3.407,52.57,2,2,0,19
+Alendronate_PanoAcid_RDKit,Bone-Targeted_HDACi,Bisphosphonate_Amide,0.5,RDKit_Bone_Prodrug,Cc1[nH]c2ccccc2c1CCNCCc1ccc(/C=C/C(=O)NCCCC(O)(P(=O)(O)O)P(=O)(O)O)cc1,2.994,0.081,Aliphatic_long_chain; Michael_acceptor_1; indol_3yl_alk(461); phosphor,579.53,2.762,192.21,8,5,14,39
+Alendronate_Tubastatin_RDKit,Bone-Targeted_HDAC6i,Bisphosphonate_Amide,1.0,RDKit_Bone_Prodrug,Cn1c2c(c3ccccc31)CCN(Cc1ccc(C(=O)NCCCC(O)(P(=O)(O)O)P(=O)(O)O)cc1)C2,2.893,0.172,Aliphatic_long_chain; indol_3yl_alk(461); phosphor,551.47,2.248,172.56,6,5,9,37

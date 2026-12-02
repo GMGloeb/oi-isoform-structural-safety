@@ -1,0 +1,23 @@
+{
+  "input_receptor": "data/docking/receptors/12GR.cif",
+  "output_pdb": "/Users/garrettgloeb/.gemini/antigravity/scratch/cellgemma-studies/data/docking/receptors/hdac1_12GR_ph74.pdb",
+  "output_pdbqt": "/Users/garrettgloeb/.gemini/antigravity/scratch/cellgemma-studies/data/docking/receptors/hdac1_12GR_ph74.pdbqt",
+  "ph": 7.4,
+  "protonated": true,
+  "backend": "openmm_amber14",
+  "pocket_center": [
+    -14.264,
+    58.544,
+    18.67
+  ],
+  "titratable_states": {
+    "GLU": 36,
+    "ASP": 38,
+    "LYS": 31,
+    "HID": 17,
+    "CYS": 10,
+    "HIE": 1
+  },
+  "total_hydrogens": 4212,
+  "polar_hd_donors": 970
+}

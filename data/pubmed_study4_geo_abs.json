@@ -1,0 +1,59 @@
+[
+  {
+    "pmid": "36973504",
+    "title": "Effect of sclerostin inactivation in a mouse model of severe dominant osteogenesis imperfecta.",
+    "authors": [
+      "Marulanda J",
+      "Tauer JT",
+      "Boraschi-Diaz I",
+      "Bardai G",
+      "Rauch F"
+    ],
+    "journal": "Scientific reports",
+    "pubdate": "2023 Mar 27",
+    "doi": "10.1038/s41598-023-32221-3",
+    "abstract": "Osteogenesis imperfecta (OI) is a rare bone disease that is associated with fractures and low bone mass. Sclerostin inhibition is being evaluated as a potential approach to increase bone mass in OI. We had previously found that in Col1a1Jrt/+ mice, a model of severe OI, treatment with an anti-sclerostin antibody had a minor effect on the skeletal phenotype. In the present study, we assessed the effect of genetic sclerostin inactivation in the Col1a1Jrt/+ mouse. We crossed Col1a1Jrt/+ mice with Sost knockout mice to generate Sost-deficient Col1a1Jrt/+ mice and assessed differences between Col1a1Jrt/+ mice with homozygous Sost deficiency and Col1a1Jrt/+ mice with heterozygous Sost deficiency. We found that Col1a1Jrt/+ mice with homozygous Sost deficiency had higher body mass, femur length, trabecular bone volume, cortical thickness and periosteal diameter as well as increased biomechanical parameters of bone strength. Differences between genotypes were larger at the age of 14\u00a0weeks than at 8\u00a0weeks of age. Transcriptome analysis of RNA extracted from the tibial diaphysis revealed only 5 differentially regulated genes. Thus, genetic inactivation of Sost increased bone mass and strength in the Col1a1Jrt/+ mouse. It appears from these observations that the degree of Sost suppression that is required for eliciting a beneficial response can vary with the genetic cause of OI."
+  },
+  {
+    "pmid": "38885336",
+    "title": "The IFITM5 mutation in osteogenesis imperfecta type V is associated with an ERK/SOX9-dependent osteoprogenitor differentiation defect.",
+    "authors": [
+      "Marom R",
+      "Song IW",
+      "Busse EC",
+      "Washington ME",
+      "Berrier AS",
+      "Rossi VC",
+      "Ortinau L",
+      "Jeong Y",
+      "Jiang MM",
+      "Dawson BC",
+      "Adeyeye M",
+      "Leynes C",
+      "Lietman CD",
+      "Stroup BM",
+      "Batkovskyte D",
+      "Jain M",
+      "Chen Y",
+      "Cela R",
+      "Castellon A",
+      "Tran AA",
+      "Lorenzo I",
+      "Meyers DN",
+      "Huang S",
+      "Turner A",
+      "Shenava V",
+      "Wallace M",
+      "Orwoll E",
+      "Park D",
+      "Ambrose CG",
+      "Nagamani SC",
+      "Heaney JD",
+      "Lee BH"
+    ],
+    "journal": "The Journal of clinical investigation",
+    "pubdate": "2024 Jun 17",
+    "doi": "10.1172/JCI170369",
+    "abstract": "Osteogenesis imperfecta (OI) type V is the second most common form of OI, distinguished by hyperplastic callus formation and calcification of the interosseous membranes, in addition to the bone fragility. It is caused by a recurrent, dominant pathogenic variant (c.-14C>T) in interferon-induced transmembrane protein 5 (IFITM5). Here, we generated a conditional Rosa26-knockin mouse model to study the mechanistic consequences of the recurrent mutation. Expression of the mutant Ifitm5 in osteo-chondroprogenitor or chondrogenic cells resulted in low bone mass and growth retardation. Mutant limbs showed impaired endochondral ossification, cartilage overgrowth, and abnormal growth plate architecture. The cartilage phenotype correlates with the pathology reported in patients with OI type V. Surprisingly, expression of mutant Ifitm5 in mature osteoblasts caused no obvious skeletal abnormalities. In contrast, earlier expression in osteo-chondroprogenitors was associated with an increase in the skeletal progenitor cell population within the periosteum. Lineage tracing showed that chondrogenic cells expressing the mutant Ifitm5 had decreased differentiation into osteoblastic cells in diaphyseal bone. Moreover, mutant IFITM5 disrupted early skeletal homeostasis in part by activating ERK signaling and downstream SOX9 protein, and inhibition of these pathways partially rescued the phenotype in mutant animals. These data identify the contribution of a signaling defect altering osteo-chondroprogenitor differentiation as a driver in the pathogenesis of OI type V."
+  }
+]

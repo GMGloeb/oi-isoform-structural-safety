@@ -1,0 +1,122 @@
+[
+  {
+    "pmid": "37586844",
+    "title": "Radiotherapy-induced Immune Response Enhanced by Selective HDAC6 Inhibition.",
+    "authors": [
+      "Noonepalle SKR",
+      "Grindrod S",
+      "Aghdam N",
+      "Li X",
+      "Gracia-Hernandez M",
+      "Zevallos-Delgado C",
+      "Jung M",
+      "Villagra A",
+      "Dritschilo A"
+    ],
+    "journal": "Molecular cancer therapeutics",
+    "pubdate": "2023 Dec 01",
+    "doi": "10.1158/1535-7163.MCT-23-0215",
+    "abstract": "Radiotherapy is a curative cancer treatment modality that imparts damage to cellular DNA, induces immunogenic cell death, and activates antitumor immunity. Despite the radiotherapy-induced direct antitumor effect seen within the treated volume, accumulating evidence indicates activation of innate antitumor immunity. Acute proinflammatory responses mediated by anticancer M1 macrophages are observed in the immediate aftermath following radiotherapy. However, after a few days, these M1 macrophages are converted to anti-inflammatory and pro-cancer M2 phenotype, leading to cancer resistance and underlying potential tumor relapse. Histone deacetylase 6 (HDAC6) plays a crucial role in regulating macrophage polarization and innate immune responses. Here, we report targeting HDAC6 function with a novel selective inhibitor (SP-2-225) as a potential therapeutic candidate for combination therapy with radiotherapy. This resulted in decreased tumor growth and enhanced M1/M2 ratio of infiltrating macrophages within tumors. These observations support the use of selective HDAC6 inhibitors to improve antitumor immune responses and prevent tumor relapse after radiotherapy."
+  },
+  {
+    "pmid": "36214962",
+    "title": "Pharmacophore-based virtual screening of ZINC database, molecular modeling and designing new derivatives as potential HDAC6 inhibitors.",
+    "authors": [
+      "Poonia P",
+      "Sharma M",
+      "Jha P",
+      "Chopra M"
+    ],
+    "journal": "Molecular diversity",
+    "pubdate": "2023 Oct",
+    "doi": "10.1007/s11030-022-10540-3",
+    "abstract": "To date, many HDAC6 inhibitors have been identified and developed but none is clinically approved as of now. Through this study, we aim to obtain novel HDAC6 selective inhibitors and provide new insights into the detailed structural design of potential HDAC6 inhibitors. A HypoGen-based 3D QSAR HDAC6 pharmacophore was built and used as a query model to screen approximately 8 million ZINC database compounds. First, the ZINC Database was filtered using ADMET, followed by pharmacophore-based library screening. Using fit value and estimated activity cutoffs, a final set of 54 ZINC hits was obtained that were further investigated using molecular docking with the crystal structure of human histone deacetylase 6 catalytic domain 2 in complex with Trichostatin A (PDB ID: 5EDU). Through detailed in silico screening of the ZINC database, we shortlisted three hits as the lead molecules for designing novel HDAC6 inhibitors with better efficacy. Docking with 5EDU, followed by ADMET and TOPKAT analysis of modified ZINC hits provided 9 novel potential HDAC6 inhibitors that possess better docking scores and 2D interactions as compared to the control ZINC hit molecules. Finally, a 50\u00a0ns MD analysis run followed by Protein-Ligand Interaction Energy (PLIE) analysis of the top scored hits provided a novel molecule N1 that showed promisingly similar results to that of Ricolinostat (a known HDAC6 inhibitor). The comparable result of the designed hits to established HDAC6 inhibitors suggests that these compounds might prove to be successful HDAC6 inhibitors in future. Designed novel hits that might act as good HDAC6 inhibitors derived from ZINC database using combined molecular docking and modeling approaches."
+  },
+  {
+    "pmid": "40014799",
+    "title": "Orally Bioavailable and Site-Selective Covalent STING Inhibitor Derived from a Macrocyclic Marine Diterpenoid.",
+    "authors": [
+      "Niu GH",
+      "Hsiao WC",
+      "Lee PH",
+      "Zheng LG",
+      "Yang YS",
+      "Huang WC",
+      "Hsieh CC",
+      "Chiu TY",
+      "Wang JY",
+      "Chen CP",
+      "Huang CL",
+      "You MS",
+      "Kuo YP",
+      "Wang CM",
+      "Wen ZH",
+      "Yu GY",
+      "Chen CT",
+      "Chi YH",
+      "Tung CW",
+      "Hsu SC",
+      "Yeh TK",
+      "Sung PJ",
+      "Zhang MM",
+      "Tsou LK"
+    ],
+    "journal": "Journal of medicinal chemistry",
+    "pubdate": "2025 Mar 13",
+    "doi": "10.1021/acs.jmedchem.4c02665",
+    "abstract": "Pharmacological inhibition of the cGAS-STING-controlled innate immune pathway is an emerging therapeutic strategy for a myriad of inflammatory diseases. Here, we report GHN105 as an orally bioavailable covalent STING inhibitor. Late-stage diversification of the briarane-type diterpenoid excavatolide B allowed the installation of solubility-enhancing functional groups while enhancing its activity as a covalent STING inhibitor against multiple human STING variants, including the S154 variant responsible for a genetic autoimmune disease. Selectively engaging the membrane-proximal Cys91 residue of STING, GHN105 dose-dependently inhibited cGAS-STING signaling and type I interferon responses in cells and in vivo. Moreover, orally administered GHN105 exhibited on-target engagement in vivo and markedly reversed key pathological features in a delayed treatment of the acute colitis mouse model. Our study provided proof of concept that the synthetic briarane analog GHN105 serves as a safe, site-selective, and orally active covalent STING inhibitor and devises a regimen that allows long-term systemic administration."
+  },
+  {
+    "pmid": "40795491",
+    "title": "Design and evaluation of highly selective histone deacetylase 6 inhibitors derived from the natural product tryptoline.",
+    "authors": [
+      "Ali KH",
+      "Sharma C",
+      "Oh YJ",
+      "Yu JH",
+      "Kim SH",
+      "Lee H",
+      "Seo YH"
+    ],
+    "journal": "Molecular pharmacology",
+    "pubdate": "2025 Aug",
+    "doi": "10.1016/j.molpha.2025.100062",
+    "abstract": "The development of isoform-selective histone deacetylase (HDAC) inhibitors offers a promising approach to minimize the adverse effects of nonselective HDAC inhibitors. HDAC6, due to its unique structural and functional properties, regulates critical cellular processes like gene expression, proliferation, senescence, and apoptosis. Inspired by a tryptoline-derived natural product, callophycin A, a series of compounds were synthesized and evaluated for HDAC6 selectivity. In the HDAC enzyme assay, compound 6a stood out as the lead, demonstrating 21-fold higher potency against HDAC6 compared with HDAC1 (HDAC6 IC50 = 83.6 \u00b1 1.1 nM vs HDAC1 IC50 = 1790 \u00b1 1.0 nM). In dose-dependent western blot experiments using H1975 lung cancer cells, a lower concentration of compound 6a (3 \u03bcM) induced significantly greater acetylation of \u03b1-tubulin compared with histone H3, indicating preferential inhibition of cytoplasmic HDAC6 over the nuclear HDAC1 isoform. Molecular docking of compound 6a at the HDAC6 active site (PDB code: 5EDU) revealed key interactions including \u03c0-alkyl contacts via the cap group, \u03c0-\u03c0 stacking through the linker, hydrogen bonding involving the zinc-binding group, and Zn2+ chelation by the hydroxamic acid moiety that support its strong and selective binding, consistent with its HDAC6 inhibitory profile. Overall, compound 6a represents a promising prototype for the rational design of selective HDAC6 inhibitors, offering a structural framework for developing safer and more effective therapeutics aimed at HDAC6-driven cancers, thereby advancing targeted drug development in oncology. SIGNIFICANCE STATEMENT: Selective histone deacetylase 6 (HDAC6) inhibitors provide a safer alternative to nonselective HDAC inhibitors, with potential applications in cancer. This study identifies compound 6a as a promising lead with remarkable HDAC6 specificity, offering a foundation for developing targeted and efficient therapeutics."
+  },
+  {
+    "pmid": "31442482",
+    "title": "Alterations in oocytes and early zygotes following oral exposure to di(2-ethylhexyl) phthalate in young adult female mice.",
+    "authors": [
+      "Parra-Forero LY",
+      "Veloz-Contreras A",
+      "Vargas-Mar\u00edn S",
+      "Mojica-Villegas MA",
+      "Alfaro-Pedraza E",
+      "Uri\u00f3stegui-Acosta M",
+      "Hern\u00e1ndez-Ochoa I"
+    ],
+    "journal": "Reproductive toxicology (Elmsford, N.Y.)",
+    "pubdate": "2019 Dec",
+    "doi": "10.1016/j.reprotox.2019.08.012",
+    "abstract": "Because di(2-ethylhexyl) phthalate (DEHP) toxicity on ovarian function is incomplete, effects of DEHP oocyte fertilization and the resulting zygotes were investigated. Further, an analysis characterizing the stage of zygote arrest was performed. Female CD1 mice were dosed orally with DEHP (0, 20, 200 and 2000\u202f\u03bcg/kg/day) for 30 days. Following an in vivo mating post-dosing, DEHP-treated females exhibited fewer oocytes/zygotes, fewer oocytes displaying the polar body extrusion, fewer 1-cell zygotes having 2-pronuclei, more unfertilized oocytes, and decreased number of zygotes at every stage of development. DEHP induced blastomere fragmentation in zygotes. DNA replication in zygotes directly assessed by the 5-Ethynyl-2'-deoxyuridine (5-EdU) incorporation assay and indirectly by dosing mice with 5-fluorouracil (5-FU) suggested that DEHP inhibits DNA replication. Our data suggest that DEHP at doses found in 'every-day' (200\u202f\u03bcg/Kg/day) or occupational (2000\u202f\u03bcg/Kg/day) environments induces zygote fragmentation and arrests its development from the 2-cell stage potentially impairing DNA replication."
+  },
+  {
+    "pmid": "39559821",
+    "title": "Design, synthesis, biological and ",
+    "authors": [
+      "Madrigal-Angulo JL",
+      "Hern\u00e1ndez-Fuentes GA",
+      "Parra-Delgado H",
+      "Olvera-Vald\u00e9z M",
+      "Padilla-Mart\u00ednez II",
+      "Cabrera-Licona A",
+      "Espinosa-Gil AS",
+      "Delgado-Enciso I",
+      "Mart\u00ednez-Mart\u00ednez FJ"
+    ],
+    "journal": "Biomedical reports",
+    "pubdate": "2025 Jan",
+    "doi": "10.3892/br.2024.1884",
+    "abstract": "Breast cancer (BC) is the most common cancer and the main cause of mortality due to cancer in women around the World. Histone deacetylase 6 (HDAC6) is a promising target for the treatment of BC. In the present study, a series of novel 3-carboxy-coumarin sulfonamides, analogs of belinostat, targeting HDAC6 were designed and synthesized. The compounds were synthesized and purified through open-column chromatography. Characterization was performed using spectroscopic techniques, including 1H and 13C NMR, homonuclear and heteronuclear correlation experiments, IR and UV. Molecular docking was carried out using AutoDock Vina implemented in UCSF Chimera version 1.16 against the HDAC6 protein structure (PDB: 5EDU). 2D protein-ligand interaction diagrams were generated with Maestro, and validation was conducted by redocking trichostatin A into the HDAC6 active site. Additionally, the compounds were evaluated in cancer cell lines (MDA-MB-231, MCF-7 and NIH/3T3), and healthy cells using lymphocytes from healthy volunteers. In the in vitro experiments, the compounds evaluated showed cytotoxic activity against the BC cell lines MCF-7 and MDA-MB-231 and the non-malignant cells 3T3/NIH. Compounds 5, 8a-c exhibited antiproliferative activity comparable to that of cisplatin and doxorubicin. Molecular docking studies showed that compounds with the 3-benzoylcoumarin scaffold had favorable affinity with catalytic domain of HDAC6 and whose interactions are similar to those found in belinostat. Compounds 5, 8b, 8c, 4c, and 8a exhibited higher viability against nonmalignant cells (leukocytes), with percentages ranging from 73-87%, demonstrating 3-4-fold lower potency than belinostat against healthy cells."
+  }
+]

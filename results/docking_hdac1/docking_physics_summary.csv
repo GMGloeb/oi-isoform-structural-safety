@@ -1,0 +1,23 @@
+compound_id,smiles,net_charge,docking_score_kcal_mol,strain_energy_kcal_mol,rotatable_bonds,docked_sdf,status
+Panobinostat,Cc1[nH]c2ccccc2c1CC[NH2+]Cc1ccc(/C=C/C(=O)NO)cc1,1,-8.09,3.31,7,results/docking_hdac1/poses/Panobinostat_docked.sdf,SUCCESS
+Vorinostat,O=C(CCCCCCC(=O)Nc1ccccc1)NO,0,-8.24,3.93,8,results/docking_hdac1/poses/Vorinostat_docked.sdf,SUCCESS
+Belinostat,O=C(/C=C/c1cccc(S(=O)(=O)Nc2ccccc2)c1)NO,0,-8.84,4.86,5,results/docking_hdac1/poses/Belinostat_docked.sdf,SUCCESS
+Givinostat,CC[NH+](CC)Cc1ccc2cc(COC(=O)Nc3ccc(C(=O)NO)cc3)ccc2c1,1,-9.71,20.55,8,results/docking_hdac1/poses/Givinostat_docked.sdf,SUCCESS
+Dacinostat,O=C(/C=C/c1ccc(C[N@@H+](CCO)CCc2c[nH]c3ccccc23)cc1)NO,1,-7.76,1.86,9,results/docking_hdac1/poses/Dacinostat_docked.sdf,SUCCESS
+Tubastatin A,C[N@@H+]1CCc2c(c3ccccc3n2Cc2ccc(C(=O)NO)cc2)C1,1,-8.79,3.68,3,results/docking_hdac1/poses/Tubastatin A_docked.sdf,SUCCESS
+Ricolinostat,O=C(CCCCCCNC(=O)c1cnc(N(c2ccccc2)c2ccccc2)nc1)NO,0,-9.59,8.58,11,results/docking_hdac1/poses/Ricolinostat_docked.sdf,SUCCESS
+Citarinostat,O=C(CCCCCCNC(=O)c1cnc(N(c2ccccc2)c2ccccc2Cl)nc1)NO,0,-9.71,6.58,11,results/docking_hdac1/poses/Citarinostat_docked.sdf,SUCCESS
+Nexturastat A,CCCCN(Cc1ccc(C(=O)NO)cc1)C(=O)Nc1ccccc1,0,-7.33,4.95,7,results/docking_hdac1/poses/Nexturastat A_docked.sdf,SUCCESS
+Entinostat,Nc1ccccc1NC(=O)c1ccc(CNC(=O)OCc2cccnc2)cc1,0,-9.38,6.07,6,results/docking_hdac1/poses/Entinostat_docked.sdf,SUCCESS
+Mocetinostat,Nc1ccccc1NC(=O)c1ccc(CNc2nccc(-c3cccnc3)n2)cc1,0,-10.29,0.87,6,results/docking_hdac1/poses/Mocetinostat_docked.sdf,SUCCESS
+Tucidinostat,Nc1cc(F)ccc1NC(=O)c1ccc(CNC(=O)/C=C/c2cccnc2)cc1,0,-9.91,2.09,6,results/docking_hdac1/poses/Tucidinostat_docked.sdf,SUCCESS
+Romidepsin,C/C=C1\NC(=O)[C@H]2CSSCC/C=C/[C@H](CC(=O)N[C@H](C(C)C)C(=O)N2)OC(=O)[C@H](C(C)C)NC1=O,0,10.2,15.8,2,results/docking_hdac1/poses/Romidepsin_docked.sdf,SUCCESS
+RGFP966,Nc1cc(F)ccc1NC(=O)/C=C/c1cnn(C/C=C/c2ccccc2)c1,0,-9.14,1.9,6,results/docking_hdac1/poses/RGFP966_docked.sdf,SUCCESS
+PCI-34051,COc1ccc(Cn2ccc3ccc(C(=O)NO)cc32)cc1,0,-8.02,1.17,4,results/docking_hdac1/poses/PCI-34051_docked.sdf,SUCCESS
+Pano_Meta_CHEMBL4117802,Cc1[nH]c2ccccc2c1CC[NH2+]Cc1cccc(/C=C/C(=O)NO)c1,1,-8.49,4.08,7,results/docking_hdac1/poses/Pano_Meta_CHEMBL4117802_docked.sdf,SUCCESS
+Pano_Acid_CHEMBL3527526,Cc1[nH]c2ccccc2c1CC[NH2+]Cc1ccc(/C=C/C(=O)[O-])cc1,0,-8.66,10.33,7,results/docking_hdac1/poses/Pano_Acid_CHEMBL3527526_docked.sdf,SUCCESS
+Pano_5F_Indole_RDKit,Cc1[nH]c2ccc(F)cc2c1CC[NH2+]Cc1ccc(/C=C/C(=O)NO)cc1,1,-8.47,10.07,7,results/docking_hdac1/poses/Pano_5F_Indole_RDKit_docked.sdf,SUCCESS
+Pano_DesMe_Indole_RDKit,O=C(/C=C/c1ccc(C[NH2+]CCc2c[nH]c3ccccc23)cc1)NO,1,-8.56,9.63,7,results/docking_hdac1/poses/Pano_DesMe_Indole_RDKit_docked.sdf,SUCCESS
+CBZ_Hydroxamate_RDKit,O=C(NO)N1c2ccccc2C=Cc2ccccc21,0,-7.96,8.74,0,results/docking_hdac1/poses/CBZ_Hydroxamate_RDKit_docked.sdf,SUCCESS
+Alendronate_PanoAcid_RDKit,Cc1[nH]c2ccccc2c1CC[NH2+]CCc1ccc(/C=C/C(=O)NCCCC(O)(P(=O)(O)O)P(=O)(O)O)cc1,1,-7.82,23.01,14,results/docking_hdac1/poses/Alendronate_PanoAcid_RDKit_docked.sdf,SUCCESS
+Alendronate_Tubastatin_RDKit,Cn1c2c(c3ccccc31)CC[N@@H+](Cc1ccc(C(=O)NCCCC(O)(P(=O)(O)O)P(=O)(O)O)cc1)C2,1,-7.08,17.1,9,results/docking_hdac1/poses/Alendronate_Tubastatin_RDKit_docked.sdf,SUCCESS

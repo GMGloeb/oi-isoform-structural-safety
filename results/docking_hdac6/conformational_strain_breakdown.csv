@@ -1,0 +1,23 @@
+compound_id,smiles,net_charge,docking_score_kcal_mol,strain_energy_kcal_mol,e_bound_relaxed_kcal_mol,e_free_min_kcal_mol,e_bound_raw_kcal_mol,num_confs_sampled,rotatable_bonds,status
+Panobinostat,Cc1[nH]c2ccccc2c1CC[NH2+]Cc1ccc(/C=C/C(=O)NO)cc1,1,-9.95,10.09,63.91,53.82,86.17,50,7,SUCCESS
+Vorinostat,O=C(CCCCCCC(=O)Nc1ccccc1)NO,0,-6.79,2.25,21.99,19.74,65.95,50,8,SUCCESS
+Belinostat,O=C(/C=C/c1cccc(S(=O)(=O)Nc2ccccc2)c1)NO,0,-9.83,4.68,11.84,7.17,18.49,50,5,SUCCESS
+Givinostat,CC[NH+](CC)Cc1ccc2cc(COC(=O)Nc3ccc(C(=O)NO)cc3)ccc2c1,1,-8.62,6.31,39.94,33.64,102.03,50,8,SUCCESS
+Dacinostat,O=C(/C=C/c1ccc(C[N@@H+](CCO)CCc2c[nH]c3ccccc23)cc1)NO,1,-8.41,6.52,84.69,78.16,138.47,50,9,SUCCESS
+Tubastatin A,C[N@@H+]1CCc2c(c3ccccc3n2Cc2ccc(C(=O)NO)cc2)C1,1,-9.41,3.68,114.54,110.85,125.38,50,3,SUCCESS
+Ricolinostat,O=C(CCCCCCNC(=O)c1cnc(N(c2ccccc2)c2ccccc2)nc1)NO,0,-7.96,11.25,56.08,44.82,106.22,50,11,SUCCESS
+Citarinostat,O=C(CCCCCCNC(=O)c1cnc(N(c2ccccc2)c2ccccc2Cl)nc1)NO,0,-7.95,9.19,60.56,51.37,105.42,50,11,SUCCESS
+Nexturastat A,CCCCN(Cc1ccc(C(=O)NO)cc1)C(=O)Nc1ccccc1,0,-8.12,5.07,8.55,3.48,58.21,50,7,SUCCESS
+Entinostat,Nc1ccccc1NC(=O)c1ccc(CNC(=O)OCc2cccnc2)cc1,0,-7.44,20.5,0.55,-19.95,44.83,50,6,SUCCESS
+Mocetinostat,Nc1ccccc1NC(=O)c1ccc(CNc2nccc(-c3cccnc3)n2)cc1,0,-8.23,3.74,-19.69,-23.43,26.09,50,6,SUCCESS
+Tucidinostat,Nc1cc(F)ccc1NC(=O)c1ccc(CNC(=O)/C=C/c2cccnc2)cc1,0,-8.17,1.07,29.7,28.62,62.41,50,6,SUCCESS
+Romidepsin,C/C=C1\NC(=O)[C@H]2CSSCC/C=C/[C@H](CC(=O)N[C@H](C(C)C)C(=O)N2)OC(=O)[C@H](C(C)C)NC1=O,0,-8.05,12.78,61.47,48.69,107.93,50,2,SUCCESS
+RGFP966,Nc1cc(F)ccc1NC(=O)/C=C/c1cnn(C/C=C/c2ccccc2)c1,0,-7.92,1.86,44.82,42.96,72.42,50,6,SUCCESS
+PCI-34051,COc1ccc(Cn2ccc3ccc(C(=O)NO)cc32)cc1,0,-9.22,0.77,91.87,91.09,112.74,50,4,SUCCESS
+Pano_Meta_CHEMBL4117802,Cc1[nH]c2ccccc2c1CC[NH2+]Cc1cccc(/C=C/C(=O)NO)c1,1,-9.9,7.69,56.3,48.6,118.83,50,7,SUCCESS
+Pano_Acid_CHEMBL3527526,Cc1[nH]c2ccccc2c1CC[NH2+]Cc1ccc(/C=C/C(=O)[O-])cc1,0,-8.41,2.06,-6.41,-8.47,5.57,50,7,SUCCESS
+Pano_5F_Indole_RDKit,Cc1[nH]c2ccc(F)cc2c1CC[NH2+]Cc1ccc(/C=C/C(=O)NO)cc1,1,-9.91,10.03,60.25,50.22,88.46,50,7,SUCCESS
+Pano_DesMe_Indole_RDKit,O=C(/C=C/c1ccc(C[NH2+]CCc2c[nH]c3ccccc23)cc1)NO,1,-9.36,10.44,62.81,52.37,85.46,50,7,SUCCESS
+CBZ_Hydroxamate_RDKit,O=C(NO)N1c2ccccc2C=Cc2ccccc21,0,-7.61,7.72,105.95,98.23,248.88,50,0,SUCCESS
+Alendronate_PanoAcid_RDKit,Cc1[nH]c2ccccc2c1CC[NH2+]CCc1ccc(/C=C/C(=O)NCCCC(O)(P(=O)(O)O)P(=O)(O)O)cc1,1,-7.4,23.08,-120.62,-143.7,-9.22,50,14,SUCCESS
+Alendronate_Tubastatin_RDKit,Cn1c2c(c3ccccc31)CC[N@@H+](Cc1ccc(C(=O)NCCCC(O)(P(=O)(O)O)P(=O)(O)O)cc1)C2,1,-8.21,9.85,-123.09,-132.93,-7.7,50,9,SUCCESS

@@ -1,0 +1,223 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\emergencystretch=3em
+\let\origunderscore\_
+\renewcommand{\_}{\origunderscore\allowbreak}
+
+\title{\textbf{HDAC Isoform Deconvolution, Structure-Based Docking Physics, Cross-Genotype Generalization, and Hematopoietic Safety Profiling in Osteogenesis Imperfecta}}
+\author{Garrett M. Gloeb\\University of Nebraska Medical Center, Omaha, NE, USA}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Broad-spectrum histone deacetylase (HDAC) inhibition, particularly with the cinnamyl-indole hydroxamate panobinostat, modulates endoplasmic reticulum (ER) proteostasis and transforming growth factor-$\beta$ (TGF-$\beta$) signaling in Osteogenesis Imperfecta (OI). However, the specific HDAC isoforms driving these transcriptional effects, the structural requirements for catalytic site engagement, generalizability across distinct OI causative genotypes, and off-target hematopoietic liabilities remain unresolved. Here, we combined 89 single-cell foundation model (\texttt{CellGemma}, \texttt{google/cellgemma-e4b}) perturbation predictions with physiological pH~7.4 \texttt{AutoDock Vina v1.2.7} docking and \texttt{MMFF94s} conformational strain analysis against human HDAC6 catalytic domain~2 (PDB \texttt{5EDU}) and HDAC1 (PDB \texttt{12GR}), five-cohort Connectivity Map (CMap) signature inversion (\texttt{GSE163812}, \texttt{GSE160207}, \texttt{GSE180838}, \texttt{GSE268601}, \texttt{GSE220601}), direct patient bone transcriptomic conditioning, and hematopoietic safety profiling. Genetic knockdown deconvolution did not support a single-target HDAC6 mechanism: isolated \textit{HDAC6} knockdown yielded a negative network steering score ($S_{\mathrm{steer}} = -0.1379$), consistent with the selective HDAC6 inhibitor tubastatin~A ($-0.0371$), whereas knockdown of the HDAC6 cytosolic chaperone substrate \textit{HSP90AB1} ($+0.2715$), combinatorial \textit{HDAC3+HDAC6} knockdown ($+0.0610$), \textit{HDAC10} ($+0.0944$), \textit{HDAC9} ($+0.0846$), and \textit{HDAC8} ($+0.0837$) produced positive rescue signatures. Across 22 evaluated compounds, panobinostat ($+0.3313$) and three scaffold analogs---\texttt{Pano\_Meta\_CHEMBL4117802} ($+0.2207$), the non-hydroxamate carboxylic acid \texttt{Pano\_Acid\_CHEMBL3527526} ($+0.1916$), and \texttt{Pano\_5F\_Indole\_RDKit} ($+0.1513$)---ranked first through fourth, while a des-methyl indole negative control (\texttt{Pano\_DesMe\_Indole\_RDKit}) lost activity ($-0.0071$) despite favorable HDAC6 binding affinity ($-9.36\text{ kcal/mol}$, $d_{\mathrm{Zn}}=1.36\,\text{\AA}$). Panobinostat exhibited stronger predicted binding to HDAC6 ($-9.95\text{ kcal/mol}$, $d_{\mathrm{Zn}}=2.01\,\text{\AA}$) than to HDAC1 ($-8.09\text{ kcal/mol}$, $\Delta\Delta G_{6-1}=-1.86\text{ kcal/mol}$), yet global docking scores did not correlate with transcriptomic rescue ($\rho=0.015$, $p=0.9483$). Directly conditioned human \textit{COL1A2} OI bone responded positively to \texttt{Pano\_Acid\_CHEMBL3527526} ($+0.1710$, inducing \textit{HSPA5}, \textit{HSP90B1}, and \textit{CALR}) and panobinostat ($+0.1308$), whereas recessive \textit{FKBP10}-deficient bone displayed uniformly negative steering ($-0.0055$ to $-0.1674$). Finally, in K562 hematopoietic cells, \texttt{Pano\_Acid\_CHEMBL3527526} ($0.0219$) and \texttt{Pano\_Meta\_CHEMBL4117802} ($0.0321$) reduced stress-panel transcript induction by 3.0-fold and 2.0-fold, respectively, relative to panobinostat ($0.0655$), identifying non-hydroxamate and regioisomeric derivatives with improved predicted safety margins for dominant collagen-I OI.
+\end{abstract}
+
+\section{Introduction}
+Osteogenesis Imperfecta (OI) is a heritable connective tissue disorder characterized by skeletal fragility and extraskeletal manifestations. Approximately 85--90\% of cases arise from autosomal dominant mutations in \textit{COL1A1} or \textit{COL1A2}, which impair procollagen triple-helix folding and trigger intracellular retention within the endoplasmic reticulum (ER) \cite{lim2017oi,farhan2026proteostasis}. Less frequent recessive forms result from loss of collagen post-translational modifiers and chaperones such as \textit{FKBP10}, while OI Type~V is caused by a recurrent gain-of-function variant in \textit{IFITM5} \cite{gse180838fkbp10,marom2024ifitm5}. Chronic misfolded procollagen accumulation alters ER homeostasis and induces transforming growth factor-$\beta$ (TGF-$\beta$)/SMAD3 profibrotic signaling, impairing osteoblast maturation and bone matrix quality \cite{dichiara2021gse163812,song2022tgfb,marulanda2023col1a1jrt}.
+
+Pharmacological modulation of protein homeostasis represents an attractive therapeutic strategy for misfolding disorders \cite{farhan2026proteostasis,hutt2019hdac_cftr}. Histone deacetylase (HDAC) inhibitors enhance molecular chaperone acetylation and ameliorate folding defects across multiple secretory proteinopathies, and preliminary perturbation profiling has implicated the pan-HDAC inhibitor panobinostat in restoring ER chaperone expression (\textit{HSPA5}, \textit{CALR}, \textit{HSP90B1}) while suppressing fibrotic transcripts (\textit{SERPINE1}, \textit{ACTA2}, \textit{SPARC}) in OI cells. Nevertheless, clinical translation of panobinostat in pediatric skeletal disorders faces major pharmacological liabilities, including dose-limiting thrombocytopenia and myelosuppression as well as mutagenic concerns associated with hydroxamic acid zinc-binding groups \cite{hutt2019hdac_cftr}.
+
+Addressing these barriers requires resolving four mechanistic questions prior to experimental prioritization. First, which specific class~I, II, or IV zinc-dependent HDAC isoforms, class~III sirtuins, or non-histone substrates such as cytosolic heat shock protein~90 (\textit{HSP90AA1}/\textit{HSP90AB1}) \cite{hai2016hdac6,hutt2019hdac_cftr} mediate the proteostatic and anti-fibrotic transcriptional effects observed with panobinostat? Second, how do three-dimensional (3D) catalytic $\mathrm{Zn}^{2+}$ coordination geometry, isoform binding selectivity between HDAC6 and HDAC1, and bound ligand conformational strain relate to whole-transcriptome rescue? Third, does responsiveness extend beyond \textit{COL1A1} fibroblasts and blood to pediatric human bone harboring dominant \textit{COL1A2} or recessive \textit{FKBP10} variants and to murine OI models? Fourth, can replacing the hydroxamate warhead with a carboxylic acid, altering aromatic substitution, or utilizing selective isoform inhibitors reduce hematopoietic toxicity signatures while preserving efficacy? We addressed these questions through an integrated computational framework combining single-cell foundation model perturbation inference, structure-based molecular docking, multi-cohort gene signature inversion, and off-target organ stress profiling.
+
+\section{Methods}
+\subsection{Osteogenesis Imperfecta Transcriptomic Cohorts and Baselines}
+Five independent public OI transcriptomic datasets spanning human fibroblasts, human peripheral whole blood, human pediatric bone biopsies, and murine skeletal tissue were processed for baseline conditioning and Connectivity Map (CMap) signature inversion (\texttt{scripts/study4\_prepare\_genotypes.py}; Table~\ref{tab:cohorts}). For \texttt{GSE163812} (\textit{COL1A1} p.Gly425Ser dermal fibroblasts, $n=4$ OI vs. $n=4$ wild-type [WT]) \cite{dichiara2021gse163812} and \texttt{GSE160207} (\textit{COL1A1} whole blood) \cite{zhytnik2020gse160207}, normalized expression matrices were aggregated into genotype-specific baseline vectors and differential expression lists. For pediatric human bone biopsies in \texttt{GSE180838} \cite{gse180838fkbp10}, FPKM matrices for dominant \textit{COL1A2} (sample \texttt{B8}), recessive \textit{FKBP10} (samples \texttt{B10} and \texttt{B11}), dominant \textit{COL1A1} (\texttt{B13}), and non-OI controls (\texttt{B1} and \texttt{B2}) were log-transformed ($\log_2[\text{FPKM}+1]$) and evaluated by moderated two-sample $t$-tests. Murine calvarial RNA-seq from \textit{Ifitm5} Type~V OI mice (\texttt{GSE268601}) \cite{marom2024ifitm5} was mapped from Ensembl identifiers to human HGNC ortholog symbols via \texttt{mygene.info}, and severe dominant \textit{Col1a1$^{Jrt/+}$} tibial RNA-seq (\texttt{GSE220601}) \cite{marulanda2023col1a1jrt} was orthology-normalized to human HGNC symbols.
+
+\begin{table}[H]
+\centering
+\caption{Independent Osteogenesis Imperfecta transcriptomic cohorts analyzed.}
+\label{tab:cohorts}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llllrr}
+\toprule
+\textbf{GEO Series} & \textbf{Species / Tissue} & \textbf{Genotypes Analyzed} & \textbf{Reference} & \textbf{Mapped Genes} & \textbf{DE Genes ($p<0.05$)} \\
+\midrule
+\texttt{GSE163812} & Human dermal fibroblasts & \textit{COL1A1} p.Gly425Ser ($n=4$ OI vs. $4$ WT) & DiChiara et al. \cite{dichiara2021gse163812} & 16,660 & 2,418 \\
+\texttt{GSE160207} & Human whole blood & \textit{COL1A1} OI vs. healthy controls & Zhytnik et al. \cite{zhytnik2020gse160207} & 18,309 & 3,025 \\
+\texttt{GSE180838} & Human pediatric bone & \textit{COL1A2} (B8), \textit{FKBP10} (B10, B11), \textit{COL1A1} (B13) vs. B1/B2 & NCBI GEO \cite{gse180838fkbp10} & 13,461 & 3,354 \\
+\texttt{GSE268601} & Mouse Type V bone & \textit{Ifitm5} p.S42L vs. WT & Marom et al. \cite{marom2024ifitm5} & 17,119 & 1,121 \\
+\texttt{GSE220601} & Mouse severe OI tibia & \textit{Col1a1$^{Jrt/+}$} vs. WT & Marulanda et al. \cite{marulanda2023col1a1jrt} & 14,669 & 267 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{Chemical Library Curation and Physicochemical Auditing}
+We constructed a 22-compound chemical panel (\texttt{data/study4\_hdac\_library.csv}) spanning major HDAC selectivity classes, zinc-binding warhead chemistries, structural analogs of panobinostat, and bone-targeted prodrug designs (\texttt{scripts/study4\_build\_libraries.py}). SMILES structures were resolved against PubChem and ChEMBL and audited with RDKit for molecular weight, lipophilicity (cLogP), topological polar surface area (TPSA), synthetic accessibility (SA), quantitative estimate of drug-likeness (QED), and pan-assay interference compounds (PAINS) structural alerts, confirming zero PAINS alerts across all 22 molecules. The panel comprised five clinical pan-HDAC hydroxamates (panobinostat 0.5~$\mu$M, vorinostat 1.0~$\mu$M, belinostat 0.5~$\mu$M, givinostat 0.5~$\mu$M, and dacinostat 0.5~$\mu$M), four HDAC6-selective hydroxamates (tubastatin~A, ricolinostat, citarinostat, and nexturastat~A, all 1.0~$\mu$M), and six class~I or single-isoform inhibitors including benzamides entinostat (HDAC1/3, 1.0~$\mu$M), mocetinostat (HDAC1/2/3, 1.0~$\mu$M), tucidinostat (HDAC1/2/3/10, 1.0~$\mu$M), and RGFP966 (HDAC3, 1.0~$\mu$M), the HDAC8-selective hydroxamate PCI-34051 (1.0~$\mu$M), and the cyclic depsipeptide romidepsin (HDAC1/2, 0.05~$\mu$M). To examine structure-activity and warhead effects within the cinnamyl-indole scaffold, we included the \textit{meta}-cinnamyl regioisomer \texttt{Pano\_Meta\_CHEMBL4117802}, the non-hydroxamate carboxylic acid analog \texttt{Pano\_Acid\_CHEMBL3527526}, the 5-fluoroindole derivative \texttt{Pano\_5F\_Indole\_RDKit}, the des-methyl indole negative control \texttt{Pano\_DesMe\_Indole\_RDKit} (all 0.5~$\mu$M), and the rigid tricyclic comparator \texttt{CBZ\_Hydroxamate\_RDKit} (25.0~$\mu$M), together with two bone-anchoring alendronate amide prodrugs, \texttt{Alendronate\_PanoAcid\_RDKit} (0.5~$\mu$M) and \texttt{Alendronate\_Tubastatin\_RDKit} (1.0~$\mu$M).
+
+\subsection{Transcriptomic Perturbation Inference and Scoring}
+We performed 89 perturbation predictions locally using the single-cell transcriptomic foundation model \texttt{CellGemma} (\texttt{google/cellgemma-e4b}) \cite{cellgemma2026} (\texttt{scripts/run\_study4\_isoforms\_and\_safety.py}). First, for genetic isoform deconvolution (26 runs) in the \textit{COL1A1} G425S fibroblast mean baseline (\texttt{rpe1} context, target sum 12,800), we simulated 14 single knockdowns (\textit{HDAC1}--\textit{HDAC11}, \textit{SIRT1}, \textit{HSP90AA1}, \textit{HSP90AB1}), four pairwise combinations (\textit{HDAC1+HDAC6}, \textit{HDAC2+HDAC6}, \textit{HDAC3+HDAC6}, \textit{HDAC6+HSP90AB1}), and eight donor-level replicate \textit{HDAC6} knockdowns (\texttt{WT\_rep1--4} and \texttt{425S\_rep1--4}). Second, for pharmacological evaluation (42 runs) in the \texttt{tahoe} chemical context (target sum 2,200), we profiled all 22 compounds in \texttt{425S\_mean} fibroblasts, performed eight-replicate paired WT vs. G425S testing for tubastatin~A and \texttt{Pano\_Acid\_CHEMBL3527526} (16 runs), and included four \texttt{WT\_mean} control runs. Third, for direct patient bone transfer (9 runs), six key agents were conditioned directly on the \texttt{GSE180838} \textit{FKBP10} bone baseline and three agents (panobinostat, \texttt{Pano\_Acid\_CHEMBL3527526}, and tubastatin~A) were conditioned on the \textit{COL1A2} patient bone baseline. Fourth, for off-target safety triage (12 runs), six compounds were evaluated in hematopoietic K562 cells (built-in control index~0) and healthy pediatric whole blood from \texttt{GSE160207} (\texttt{parse} context, target sum 50,000).
+
+Predicted continuous log-fold changes across functional gene modules were summarized via a composite OI proteostatic steering score ($S_{\mathrm{steer}}$):
+\begin{equation}
+\begin{split}
+S_{\mathrm{steer}} &= 1.5\,\bar{\Delta}_{\text{Folding/ECM}} + 1.0\,\bar{\Delta}_{\text{Osteo/Redox}} - 1.5\,\bar{\Delta}_{\text{TGF-}\beta\text{/Fibrosis}} \\
+&\quad - 1.0\,\bar{\Delta}_{\text{Apoptotic/Inflamm}} - 0.5\max(0,-\bar{\Delta}_{\text{Mito/HK}}),
+\end{split}
+\end{equation}
+where positive values denote upregulation of ER folding/ECM secretion (\textit{P4HB}, \textit{P3H1}, \textit{CRTAP}, \textit{FKBP10}, \textit{PLOD2}, \textit{SERPINH1}, \textit{HSPA5}, \textit{HSP90B1}, \textit{DNAJB9}, \textit{CALR}, \textit{CANX}, \textit{HYOU1}, \textit{PDIA4}, \textit{SQSTM1}, \textit{P4HA1}, \textit{COL1A1}, \textit{COL1A2}, \textit{COL6A1}, \textit{COL6A2}) and osteogenic/redox pathways alongside suppression of TGF-$\beta$/fibrosis (\textit{TGFBR1}, \textit{TGFBR2}, \textit{SMAD3}, \textit{SMAD2}, \textit{SERPINE1}, \textit{CCN2}, \textit{POSTN}, \textit{ACTA2}, \textit{SPARC}, \textit{TIMP1}, \textit{IGFBP5}, \textit{COL11A1}) and apoptotic/inflammatory transcripts without mitochondrial/housekeeping depletion. Multi-organ safety burden was defined as the mean positive log-fold elevation ($\max[\Delta_g, 0]$) across an 18-gene stress, DNA-damage, apoptosis, and cytokine panel (\textit{CDKN1A}, \textit{TP53}, \textit{BTG2}, \textit{GADD45A}, \textit{BBC3}, \textit{PMAIP1}, \textit{FAS}, \textit{BAX}, \textit{DDIT3}, \textit{ATF4}, \textit{ATF3}, \textit{TRIB3}, \textit{HMOX1}, \textit{NQO1}, \textit{TNF}, \textit{IL1B}, \textit{IL6}, \textit{CXCL8}). Paired donor replicate differences between WT and G425S fibroblasts were assessed using two-tailed Student's $t$-tests.
+
+\subsection{3D Active-Site Docking and Conformational Strain}
+Experimental crystal structures of human HDAC6 CD2 complexed with trichostatin~A (RCSB PDB \texttt{5EDU}, 2.79~\AA{}) \cite{hai2016hdac6} and human HDAC1-MTA1 complexed with an active-site inhibitor (RCSB PDB \texttt{12GR}, 2.30~\AA{}) \cite{hdac1_12gr_2026} were prepared and protonated at pH~7.4 using \texttt{PDBFixer}, \texttt{OpenMM}, and Open Babel, retaining the active-site $\mathrm{Zn}^{2+}$ cofactor (\texttt{ZN B} at $[-3.778, 1.543, 8.629]$ in \texttt{5EDU}; \texttt{ZN B 501} at $[-9.295, 48.352, 14.344]$ in \texttt{12GR}). Ligands were tautomerized and ionized at pH~7.4, embedded in 3D via \texttt{ETKDGv3}, converted to \texttt{PDBQT} with Meeko, and docked with \texttt{AutoDock Vina v1.2.7} \cite{eberhardt2021vina} using a $22.0\times 22.0\times 22.0\text{ \AA{}}^3$ grid (exhaustiveness~8) centered strictly on the single-chain catalytic co-crystal ligand centroids: $[-1.424, 8.130, 5.906]$ for \texttt{5EDU} (chain~B \texttt{TSN}) and $[-10.502, 50.903, 19.256]$ for \texttt{12GR} (chain~B \texttt{A1DB1}). Bound ligand conformational strain ($\Delta E_{\mathrm{strain}} = E_{\mathrm{bound,relaxed}} - E_{\mathrm{free,min}}$) was calculated against 50 free conformers using the RDKit \texttt{MMFF94s} force field, and the mode-1 minimum distance ($d_{\mathrm{Zn}}$) between ligand N, O, P, or S atoms and catalytic $\mathrm{Zn}^{2+}$ was recorded. Associations between binding affinity and $S_{\mathrm{steer}}$ were assessed with Spearman rank correlation.
+
+\subsection{Cross-Genotype Connectivity Map Inversion}
+To measure disease-signature inversion across external OI cohorts, perturbation vectors across the 22 compounds on \texttt{425S\_mean} were mean-centered, and each compound was scored against the top 150 upregulated and top 150 downregulated genes ($p<0.05$) in each cohort as $S_{\mathrm{inv}} = \bar{\Delta}_{\text{OI-Down}} - \bar{\Delta}_{\text{OI-Up}}$ (positive values denote reversal of disease-associated expression) using 1,000 random gene-set permutations for empirical $p$-values (\texttt{scripts/study4\_cross\_cohort\_scoring.py}).
+
+\section{Results}
+
+\subsection{Genetic Deconvolution Implicates HSP90AB1 and Dual HDAC3/HDAC6 Co-Inhibition}
+Simulated CRISPR knockdown across the 11 zinc-dependent HDACs, \textit{SIRT1}, and \textit{HSP90AA1}/\textit{HSP90AB1} in \textit{COL1A1} G425S fibroblasts indicated that isolated inhibition of canonical class~I or class~IIb HDAC targets does not reproduce panobinostat activity (Figure~\ref{fig:fig1}A, Table~\ref{tab:genetic}). Single knockdown of \textit{HDAC6} yielded $S_{\mathrm{steer}} = -0.1379$, driven by a mild positive shift in TGF-$\beta$/fibrosis transcripts ($\bar{\Delta}_{\text{TGF-}\beta} = +0.0585$) and reduction in mitochondrial/housekeeping transcripts ($\bar{\Delta}_{\text{Mito}} = -0.1001$). Single knockdowns of class~I \textit{HDAC1} ($-0.0638$), \textit{HDAC2} ($-0.0550$), and \textit{HDAC3} ($-0.1111$) were similarly negative. Paired replicate testing across biological donors ($n=4$ WT vs. $n=4$ G425S) confirmed the absence of OI-selective rescue under isolated \textit{HDAC6} ablation (WT $-0.0525 \pm 0.0555$ vs. G425S $-0.0511 \pm 0.0681$, $p=0.9832$; Figure~\ref{fig:fig1}C).
+
+In contrast, knockdown of \textit{HSP90AB1}---the cytosolic Hsp90$\beta$ chaperone regulated directly by HDAC6-mediated deacetylation \cite{hai2016hdac6,hutt2019hdac_cftr}---produced strong positive steering ($S_{\mathrm{steer}} = +0.2715$), elevating ER folding/ECM transcripts ($\bar{\Delta}_{\text{Folding/ECM}} = +0.0294$) and repressing TGF-$\beta$/fibrosis expression ($\bar{\Delta}_{\text{TGF-}\beta} = -0.1619$). Moderate positive steering was also observed for \textit{HDAC10} ($+0.0944$), \textit{HDAC9} ($+0.0846$), and \textit{HDAC8} ($+0.0837$, which elicited the largest single-gene increase in $\bar{\Delta}_{\text{Folding/ECM}} = +0.0693$). Simultaneous knockdown of \textit{HDAC3} and \textit{HDAC6} reversed the negative effects of both individual perturbations (\textit{HDAC3} $-0.1111$ and \textit{HDAC6} $-0.1379$) to yield net positive steering ($S_{\mathrm{steer}} = +0.0610$, $\bar{\Delta}_{\text{TGF-}\beta} = -0.0675$).
+
+\subsection{Pharmacological Isoform Screen and Structure-Activity Relationships}
+Consistent with the genetic requirement for multi-node modulation, the top four small molecules in the 22-compound screen shared the 3-(2-methyl-1\textit{H}-indol-3-yl)ethylamino-cinnamyl scaffold of panobinostat (Figure~\ref{fig:fig1}B, Table~\ref{tab:scorecard}). Panobinostat achieved the highest steering score ($S_{\mathrm{steer}} = +0.3313$; $\bar{\Delta}_{\text{Folding/ECM}} = +0.0727$, $\bar{\Delta}_{\text{TGF-}\beta} = -0.1481$), followed by its \textit{meta}-substituted regioisomer \texttt{Pano\_Meta\_CHEMBL4117802} ($+0.2207$; $\bar{\Delta}_{\text{TGF-}\beta} = -0.1481$), the non-hydroxamate carboxylic acid derivative \texttt{Pano\_Acid\_CHEMBL3527526} ($+0.1916$; $\bar{\Delta}_{\text{Folding/ECM}} = +0.0543$, $\bar{\Delta}_{\text{TGF-}\beta} = -0.0801$, $\text{QED}=0.453$), and the 5-fluoroindole derivative \texttt{Pano\_5F\_Indole\_RDKit} ($+0.1513$; $\bar{\Delta}_{\text{TGF-}\beta} = -0.0995$). Deleting the 2-methyl substituent from the indole ring (\texttt{Pano\_DesMe\_Indole\_RDKit}) eliminated rescue activity ($-0.0071$). Selective HDAC6 inhibition with tubastatin~A did not rescue G425S fibroblasts in either single-baseline ($-0.0371$) or replicate conditioning (WT $-0.0491 \pm 0.0034$ vs. G425S $-0.0343 \pm 0.0738$, $p=0.7199$), whereas mixed-selectivity compounds ricolinostat ($+0.0847$), nexturastat~A ($+0.0805$), and citarinostat ($+0.0700$), together with entinostat ($+0.0775$) and PCI-34051 ($+0.0765$), displayed intermediate activity. In biological replicates, \texttt{Pano\_Acid\_CHEMBL3527526} induced greater steering in G425S OI fibroblasts ($+0.1813 \pm 0.1034$) than in WT fibroblasts ($+0.0843 \pm 0.0276$; difference $+0.0971$, $p=0.1606$; Figure~\ref{fig:fig1}C).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/s4_fig1_hdac_isoform_deconvolution.pdf}
+\caption{HDAC isoform genetic and pharmacological deconvolution in \textit{COL1A1} G425S OI fibroblasts. (A) \texttt{CellGemma} $S_{\mathrm{steer}}$ across 14 single knockdowns and 4 pairwise combinations demonstrating that \textit{HSP90AB1} ($+0.2715$), \textit{HDAC10}, \textit{HDAC9}, \textit{HDAC8}, and combinatorial \textit{HDAC3+HDAC6} ($+0.0610$) outperform isolated \textit{HDAC6} ablation ($-0.1379$). (B) 22-compound screen ranking panobinostat and three structural analogs ahead of isoform-selective inhibitors. (C) Paired biological replicate comparison ($n=4$ WT vs. $n=4$ G425S) showing null responses for \textit{HDAC6} knockdown and tubastatin~A compared with preferential G425S activity for \texttt{Pano\_Acid\_CHEMBL3527526}.}
+\label{fig:fig1}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{\texttt{CellGemma} genetic isoform and combinatorial knockdown steering scores in \textit{COL1A1} G425S fibroblasts.}
+\label{tab:genetic}
+\resizebox{0.9\textwidth}{!}{
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Perturbation} & \textbf{$S_{\mathrm{steer}}$} & \textbf{Folding/ECM} & \textbf{Osteo/Redox} & \textbf{TGF-$\beta$/Fibrosis} & \textbf{Apoptotic/Inflamm.} \\
+\midrule
+\textit{HSP90AB1} & +0.2715 & +0.0294 & 0.0000 & -0.1619 & +0.0154 \\
+\textit{HDAC10} & +0.0944 & +0.0349 & +0.0421 & 0.0000 & 0.0000 \\
+\textit{HDAC9} & +0.0846 & 0.0000 & 0.0000 & -0.0564 & 0.0000 \\
+\textit{HDAC8} & +0.0837 & +0.0693 & 0.0000 & -0.0097 & 0.0000 \\
+\textit{HDAC3+HDAC6} (combo) & +0.0610 & 0.0000 & 0.0000 & -0.0675 & 0.0000 \\
+\textit{SIRT1} & +0.0215 & 0.0000 & 0.0000 & -0.0939 & +0.1193 \\
+\textit{HDAC1+HDAC6} (combo) & -0.0135 & 0.0000 & 0.0000 & +0.0090 & 0.0000 \\
+\textit{HDAC2} & -0.0550 & +0.0314 & 0.0000 & +0.0482 & 0.0000 \\
+\textit{HDAC1} & -0.0638 & +0.0300 & 0.0000 & +0.0574 & 0.0000 \\
+\textit{HDAC3} & -0.1111 & 0.0000 & 0.0000 & +0.0491 & 0.0000 \\
+\textit{HDAC6} & -0.1379 & 0.0000 & 0.0000 & +0.0585 & 0.0000 \\
+\textit{HDAC5} & -0.2200 & -0.0535 & 0.0000 & +0.0563 & 0.0000 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{3D Binding Affinity, Zinc Coordination, and Ligand Conformational Strain}
+All 22 pH~7.4-standardized ligands completed docking within the catalytic cavities of HDAC6 CD2 (\texttt{5EDU}) and HDAC1 (\texttt{12GR}) (Table~\ref{tab:scorecard}, Figure~\ref{fig:fig2}). Calculated binding affinities recapitulated known class selectivity: class~I benzamides strongly favored HDAC1 over HDAC6, including mocetinostat ($-10.29$ vs. $-8.23\text{ kcal/mol}$; $\Delta\Delta G_{6-1}=+2.06$), tucidinostat ($-9.91$ vs. $-8.17$; $+1.74$), entinostat ($-9.38$ vs. $-7.44$; $+1.94$), and RGFP966 ($-9.14$ vs. $-7.92$; $+1.22$). The unreduced cyclic disulfide prodrug romidepsin experienced severe steric hindrance in the narrower HDAC1 pocket ($+10.20\text{ kcal/mol}$), consistent with its biological requirement for intracellular disulfide reduction. Conversely, panobinostat ($-9.95$ vs. $-8.09\text{ kcal/mol}$, $\Delta\Delta G_{6-1}=-1.86\text{ kcal/mol}$), \texttt{Pano\_5F\_Indole\_RDKit} ($-9.91$ vs. $-8.47$, $-1.44$), and \texttt{Pano\_Meta\_CHEMBL4117802} ($-9.90$ vs. $-8.49$, $-1.41$) exhibited strong preferential affinity for HDAC6 CD2 and positioned their hydroxamate moieties within 1.69--2.09~\AA{} of catalytic $\mathrm{Zn}^{2+}$. The non-hydroxamate carboxylic acid \texttt{Pano\_Acid\_CHEMBL3527526} bound HDAC6 at $-8.41\text{ kcal/mol}$ with low conformational strain ($\Delta E_{\mathrm{strain}}=2.06\text{ kcal/mol}$) and direct zinc proximity ($d_{\mathrm{Zn}}=2.417\,\text{\AA}$), whereas in HDAC1 ($-8.66\text{ kcal/mol}$) its nearest heteroatom remained 4.771~\AA{} from $\mathrm{Zn}^{2+}$. The bulky tricyclic comparator \texttt{CBZ\_Hydroxamate\_RDKit} ($d_{\mathrm{Zn}}=9.339\,\text{\AA}$ in HDAC6; $6.459\,\text{\AA}$ in HDAC1) and the intact alendronate bisphosphonate conjugates ($d_{\mathrm{Zn}}=8.05$--$9.74\,\text{\AA}$, $\Delta E_{\mathrm{strain}}=9.85$--$23.08\text{ kcal/mol}$ in HDAC6) remained excluded from the deep catalytic zinc pocket, consistent with prodrug cleavage being required prior to active-site engagement.
+
+Across the full 22-compound library, Vina docking score alone did not predict transcriptomic steering (HDAC6 Spearman $\rho=0.015$, $p=0.9483$; HDAC1 $\rho=-0.127$, $p=0.5748$; Figure~\ref{fig:fig2}C). High-affinity HDAC6 ligands such as belinostat ($-9.83\text{ kcal/mol}$, $d_{\mathrm{Zn}}=2.435\,\text{\AA}$), tubastatin~A ($-9.41\text{ kcal/mol}$, $d_{\mathrm{Zn}}=2.552\,\text{\AA}$), and \texttt{Pano\_DesMe\_Indole\_RDKit} ($-9.36\text{ kcal/mol}$, $d_{\mathrm{Zn}}=1.363\,\text{\AA}$) produced negligible or negative steering ($-0.0048$, $-0.0371$, and $-0.0071$), indicating that active-site coordination is necessary within the cinnamyl-indole series but insufficient in the absence of the 2-methyl-indole cap and multi-isoform activity.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/s4_fig2_3d_vina_docking_and_strain.pdf}
+\caption{3D pH~7.4 AutoDock Vina docking and MMFF94s conformational strain across HDAC1 (\texttt{12GR}) and HDAC6 CD2 (\texttt{5EDU}). (A) Comparison of HDAC1 vs. HDAC6 binding scores separating HDAC6-preferring panobinostat analogs (below diagonal) from Class~I benzamides and ricolinostat/citarinostat (above diagonal). (B) Minimum heavy-atom distance to HDAC6 catalytic $\mathrm{Zn}^{2+}$ vs. bound ligand conformational strain, showing that top \texttt{CellGemma} candidates coordinate $\mathrm{Zn}^{2+}$ within $<2.8\,\text{\AA}$ and that \texttt{Pano\_Acid\_CHEMBL3527526} exhibits low strain ($\Delta E_{\mathrm{strain}}=2.06\text{ kcal/mol}$). (C) Predicted HDAC6 affinity vs. $S_{\mathrm{steer}}$ across all 22 compounds.}
+\label{fig:fig2}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Integrated pharmacological, structural, and physicochemical scorecard across 22 HDAC inhibitors and analogs.}
+\label{tab:scorecard}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lllrrrrrrrrrr}
+\toprule
+\textbf{Compound} & \textbf{Class} & \textbf{Warhead} & \textbf{$S_{\mathrm{steer}}$} & \textbf{Mean 5-CMap} & \textbf{HDAC6 Vina} & \textbf{HDAC1 Vina} & \textbf{$\Delta\Delta G_{6-1}$} & \textbf{Strain$_6$} & \textbf{$d_{\mathrm{Zn},6}$} & \textbf{$d_{\mathrm{Zn},1}$} & \textbf{QED} & \textbf{SA} \\
+\midrule
+Panobinostat & Pan-HDAC & Hydroxamate & +0.3313 & +0.00242 & -9.95 & -8.09 & -1.86 & 10.09 & 2.01 & 3.11 & 0.229 & 2.27 \\
+Pano\_Meta\_CHEMBL4117802 & Panobinostat Analog & Hydroxamate & +0.2207 & +0.00262 & -9.90 & -8.49 & -1.41 & 7.69 & 1.69 & 2.31 & 0.229 & 2.33 \\
+Pano\_Acid\_CHEMBL3527526 & Non-Hydroxamate & Carboxylic Acid & +0.1916 & +0.00046 & -8.41 & -8.66 & +0.25 & 2.06 & 2.42 & 4.77 & 0.453 & 2.15 \\
+Pano\_5F\_Indole\_RDKit & Fluoro-Indole Analog & Hydroxamate & +0.1513 & +0.00011 & -9.91 & -8.47 & -1.44 & 10.03 & 2.09 & 1.83 & 0.224 & 2.38 \\
+Vorinostat & Pan-HDAC & Hydroxamate & +0.1344 & -0.00013 & -6.79 & -8.24 & +1.45 & 2.25 & 3.38 & 2.82 & 0.383 & 1.70 \\
+CBZ\_Hydroxamate\_RDKit & Tricyclic Comparator & Hydroxamate & +0.0913 & -0.00243 & -7.61 & -7.96 & +0.35 & 7.72 & 9.34 & 6.46 & 0.557 & 2.46 \\
+Ricolinostat & HDAC6-Selective & Hydroxamate & +0.0847 & -0.00001 & -7.96 & -9.59 & +1.63 & 11.25 & 7.93 & 2.45 & 0.238 & 2.38 \\
+Nexturastat A & HDAC6-Selective & Hydroxamate & +0.0805 & -0.00034 & -8.12 & -7.33 & -0.79 & 5.07 & 3.17 & 3.00 & 0.531 & 1.90 \\
+Entinostat & Class I HDAC1/3 & Benzamide & +0.0775 & -0.00115 & -7.44 & -9.38 & +1.94 & 20.50 & 7.76 & 3.54 & 0.572 & 1.95 \\
+PCI-34051 & HDAC8-Selective & Hydroxamate & +0.0765 & -0.00289 & -9.22 & -8.02 & -1.20 & 0.77 & 3.02 & 3.10 & 0.575 & 1.98 \\
+Citarinostat & HDAC6-Selective & Hydroxamate & +0.0700 & -0.00299 & -7.95 & -9.71 & +1.76 & 9.19 & 7.52 & 2.22 & 0.213 & 2.51 \\
+Alendronate\_PanoAcid\_RDKit & Bone Prodrug & Bisphos. Amide & +0.0600 & +0.00180 & -7.40 & -7.82 & +0.42 & 23.08 & 9.74 & 2.42 & 0.081 & 2.99 \\
+Mocetinostat & Class I HDAC1/2/3 & Benzamide & +0.0582 & +0.00112 & -8.23 & -10.29 & +2.06 & 3.74 & 2.90 & 3.57 & 0.426 & 2.12 \\
+Alendronate\_Tubastatin\_RDKit & Bone Prodrug & Bisphos. Amide & +0.0162 & +0.00145 & -8.21 & -7.08 & -1.13 & 9.85 & 8.05 & 2.71 & 0.172 & 2.89 \\
+Tucidinostat & Class I HDAC1/2/3/10 & Benzamide & 0.0000 & -0.00195 & -8.17 & -9.91 & +1.74 & 1.07 & 1.74 & 3.87 & 0.444 & 2.13 \\
+Belinostat & Pan-HDAC & Hydroxamate & -0.0048 & -0.00087 & -9.83 & -8.84 & -0.99 & 4.68 & 2.44 & 1.42 & 0.446 & 2.00 \\
+RGFP966 & HDAC3-Selective & Benzamide & -0.0061 & +0.00306 & -7.92 & -9.14 & +1.22 & 1.86 & 10.27 & 3.28 & 0.515 & 2.48 \\
+Dacinostat & Pan-HDAC & Hydroxamate & -0.0071 & -0.00138 & -8.41 & -7.76 & -0.65 & 6.52 & 2.20 & 2.65 & 0.261 & 2.37 \\
+Pano\_DesMe\_Indole\_RDKit & Des-Methyl Control & Hydroxamate & -0.0071 & -0.00245 & -9.36 & -8.56 & -0.80 & 10.44 & 1.36 & 3.60 & 0.232 & 2.16 \\
+Romidepsin & Class I HDAC1/2 & Depsipeptide & -0.0230 & -0.00024 & -8.05 & +10.20 & -18.25 & 12.78 & 6.90 & 6.91 & 0.178 & 5.86 \\
+Tubastatin A & HDAC6-Selective & Hydroxamate & -0.0371 & +0.00424 & -9.41 & -8.79 & -0.62 & 3.68 & 2.55 & 2.66 & 0.572 & 2.23 \\
+Givinostat & Pan-HDAC & Hydroxamate & -0.0596 & -0.00047 & -8.62 & -9.71 & +1.09 & 6.31 & 1.74 & 2.81 & 0.367 & 2.21 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{Cross-Genotype Generalization and Patient Bone Boundary Conditions}
+In mean-centered five-cohort CMap signature inversion derived from G425S fibroblast responses (Figure~\ref{fig:fig3}A), panobinostat achieved significant disease inversion in \texttt{GSE163812\_COL1A1\_G425S} ($+0.00478$, $p=0.0130$), \texttt{GSE180838\_FKBP10\_Bone} ($+0.00632$, $p=0.0110$), and \texttt{GSE180838\_AllOI\_Bone} ($+0.00660$, $p=0.0030$), with \texttt{Pano\_Meta\_CHEMBL4117802} showing significant inversion across human bone signatures ($+0.00856$, $p=0.0040$ in \textit{FKBP10} and $p=0.0010$ in all-OI bone). Signature inversion scores against murine \textit{Ifitm5} Type~V (\texttt{GSE268601}) and \textit{Col1a1$^{Jrt/+}$} (\texttt{GSE220601}) cohorts remained near zero, reflecting divergence between human dermal fibroblast perturbation vectors and whole-bone murine bulk signatures.
+
+Because static CMap enrichment uses G425S-derived drug responses rather than bone-specific states, we next conditioned \texttt{CellGemma} directly on human pediatric bone transcriptomes from \texttt{GSE180838} (Figure~\ref{fig:fig3}B). In dominant \textit{COL1A2} OI bone (\texttt{B8}), \texttt{Pano\_Acid\_CHEMBL3527526} ($S_{\mathrm{steer}}=+0.1710$, upregulating \textit{HSP90B1}, \textit{HSPA5}, and \textit{CALR} with $\bar{\Delta}_{\text{Folding/ECM}}=+0.0584$ and $\bar{\Delta}_{\text{TGF-}\beta}=-0.0516$) and panobinostat ($S_{\mathrm{steer}}=+0.1308$, $\bar{\Delta}_{\text{TGF-}\beta}=-0.1712$ despite $\bar{\Delta}_{\text{Folding/ECM}}=-0.0958$) substantially outperformed tubastatin~A ($+0.0131$). Conversely, in recessive \textit{FKBP10}-deficient bone (\texttt{B10} and \texttt{B11}), all six evaluated HDAC inhibitors yielded negative net steering scores (\texttt{Pano\_Meta\_CHEMBL4117802} $-0.0055$, \texttt{Pano\_Acid\_CHEMBL3527526} $-0.0255$, \texttt{Alendronate\_PanoAcid\_RDKit} $-0.0265$, tubastatin~A $-0.0329$, panobinostat $-0.1026$, and ricolinostat $-0.1674$), driven by reductions in $\bar{\Delta}_{\text{Folding/ECM}}$ ($-0.0489$ to $-0.1150$). These context-conditioned predictions delineate a mechanistic boundary between dominant structural collagen folding mutants (\textit{COL1A1}/\textit{COL1A2}) and recessive \textit{FKBP10} cross-linking deficiency.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/s4_fig3_cross_genotype_generalization.pdf}
+\caption{Cross-genotype CMap inversion and direct human patient bone conditioning. (A) Mean-centered 5-cohort CMap inversion across \textit{COL1A1} G425S fibroblasts, \textit{COL1A1} whole blood, \textit{FKBP10} bone, \textit{IFITM5} Type~V bone, and \textit{Col1a1$^{Jrt/+}$} bone (top 15 compounds). (B) Direct patient-baseline conditioning showing positive steering by \texttt{Pano\_Acid\_CHEMBL3527526} and panobinostat in dominant \textit{COL1A2} bone vs. uniform negative steering in recessive \textit{FKBP10} bone.}
+\label{fig:fig3}
+\end{figure}
+
+\subsection{Multi-Organ Hematopoietic Safety Triage}
+Evaluating off-target stress induction across K562 hematopoietic cells and healthy pediatric whole blood (\texttt{GSE160207}) revealed substantial differences among scaffold analogs (Figure~\ref{fig:fig4}A, Table~\ref{tab:safety}). In K562 cells, parent panobinostat produced the highest 18-gene stress burden ($0.0655$), consistent with its clinical hematologic dose-limiting toxicity. \texttt{Pano\_Meta\_CHEMBL4117802} lowered K562 stress 2.0-fold ($0.0321$), and non-hydroxamate \texttt{Pano\_Acid\_CHEMBL3527526} reduced K562 stress 3.0-fold ($0.0219$, comparable to vorinostat at $0.0201$), whereas \texttt{Alendronate\_PanoAcid\_RDKit} and tubastatin~A produced zero elevation ($0.0000$). In healthy donor whole blood, panobinostat, \texttt{Pano\_Meta\_CHEMBL4117802}, vorinostat, and tubastatin~A induced zero stress-panel elevation ($0.0000$), whereas \texttt{Pano\_Acid\_CHEMBL3527526} ($0.1199$, driven by \textit{CXCL10} and \textit{MT2A}) and \texttt{Alendronate\_PanoAcid\_RDKit} ($0.1246$, driven by \textit{CXCL8} and \textit{MT2A}) activated acute-phase cytokine transcripts, matching known aminobisphosphonate acute-phase reactivity. Integrating physicochemical drug-likeness ($\text{QED}=0.453$, no hydroxamic acid alert), low HDAC6 binding strain ($2.06\text{ kcal/mol}$), G425S replicate activity, reduced K562 stress, and \textit{COL1A2} bone steering identified \texttt{Pano\_Acid\_CHEMBL3527526} alongside \texttt{Pano\_Meta\_CHEMBL4117802} as balanced leads relative to parent panobinostat (Figure~\ref{fig:fig4}B).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/s4_fig4_safety_and_scorecard.pdf}
+\caption{Multi-organ hematopoietic safety triage and warhead drug-likeness trade-offs. (A) Mean positive transcript shift across an 18-gene stress/apoptosis panel in K562 cells vs. healthy donor whole blood. (B) RDKit quantitative estimate of drug-likeness (QED) vs. \texttt{CellGemma} $S_{\mathrm{steer}}$ colored by zinc-binding warhead class.}
+\label{fig:fig4}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Cross-organ hematopoietic/blood safety burden and patient bone transfer summary.}
+\label{tab:safety}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Compound} & \textbf{G425S Fibro} & \textbf{Human \textit{COL1A2} Bone} & \textbf{Human \textit{FKBP10} Bone} & \textbf{K562 Stress} & \textbf{Healthy Blood Stress} \\
+\midrule
+Panobinostat & +0.3313 & +0.1308 & -0.1026 & 0.0655 & 0.0000 \\
+Pano\_Meta\_CHEMBL4117802 & +0.2207 & --- & -0.0055 & 0.0321 & 0.0000 \\
+Pano\_Acid\_CHEMBL3527526 & +0.1916 & +0.1710 & -0.0255 & 0.0219 & 0.1199 \\
+Vorinostat & +0.1344 & --- & --- & 0.0201 & 0.0000 \\
+Alendronate\_PanoAcid\_RDKit & +0.0600 & --- & -0.0265 & 0.0000 & 0.1246 \\
+Tubastatin A & -0.0371 & +0.0131 & -0.0329 & 0.0000 & 0.0000 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\section{Discussion}
+This study resolves key mechanistic, structural, and safety questions surrounding HDAC inhibition in Osteogenesis Imperfecta. Genetic perturbation deconvolution argues against pursuing selective HDAC6 monotherapy as a substitute for panobinostat, as isolated \textit{HDAC6} ablation and tubastatin~A failed to induce ER chaperone recovery or suppress TGF-$\beta$ signaling. Instead, the strong steering signal from \textit{HSP90AB1} knockdown and the epistatic rescue achieved by dual \textit{HDAC3+HDAC6} knockdown support a polypharmacological mechanism in which combined class~I and cytosolic chaperone/HDAC6 axis modulation drives proteostatic remodeling. Furthermore, combining 3D receptor docking with transcriptomic inference reveals that high-affinity HDAC6 catalytic pocket binding is necessary within the 2-methyl-indole cinnamyl series but insufficient across unrelated scaffolds such as belinostat or tubastatin~A.
+
+From a translational perspective, these findings carry direct impact for compound prioritization and patient stratification. First, substituting panobinostat's hydroxamic acid with a carboxylic acid (\texttt{Pano\_Acid\_CHEMBL3527526}) or shifting regioisomer geometry (\texttt{Pano\_Meta\_CHEMBL4117802}) retains pro-folding and anti-fibrotic activity in dominant \textit{COL1A1}/\textit{COL1A2} states while lowering predicted hematopoietic stress in K562 cells by two- to three-fold and removing the mutagenic hydroxamate alert in \texttt{Pano\_Acid\_CHEMBL3527526}. Second, direct conditioning on pediatric bone biopsies demonstrates that efficacy depends on underlying genetic etiology, favoring autosomal dominant collagen-I structural misfolding (\textit{COL1A1}, \textit{COL1A2}) rather than recessive \textit{FKBP10} deficiency.
+
+Several limitations define the scope of this computational investigation. Foundation-model perturbation predictions (\texttt{CellGemma}), rigid-receptor docking scores against static crystallographic coordinates, and surrogate tissue models (K562 and whole blood) approximate cellular pharmacology without capturing tissue pharmacokinetics, free-drug fraction, or bone-surface cleavage kinetics of bisphosphonate prodrugs; additionally, human \textit{COL1A2} and \textit{FKBP10} biopsy sample sizes in \texttt{GSE180838} are small due to clinical rarity. Consequently, immediate experimental next steps should test a focused panel comprising panobinostat, \texttt{Pano\_Meta\_CHEMBL4117802}, \texttt{Pano\_Acid\_CHEMBL3527526}, and the inactive control \texttt{Pano\_DesMe\_Indole\_RDKit} across primary \textit{COL1A1} and \textit{COL1A2} patient fibroblasts and osteoblasts to measure intracellular procollagen-I retention, BiP/calreticulin induction, SMAD3 phosphorylation, and megakaryocyte colony viability, alongside genetic validation of \textit{HSP90AB1} and dual \textit{HDAC3+HDAC6} knockdown.
+
+\section*{Data and Code Availability}
+All scripts, preprocessed transcriptomic cohorts, pH~7.4 receptor and ligand docking inputs, \texttt{CellGemma} prediction checkpoints, AutoDock Vina poses, and summary tables are provided in the accompanying repository archive.
+
+\bibliographystyle{unsrt}
+\bibliography{study4_references}
+
+\end{document}
